@@ -61,10 +61,13 @@ header{position:sticky;top:0;background:var(--bg);z-index:5;padding-bottom:8px}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;margin-top:10px}
 .kv b{color:var(--hint);font-weight:500}
 .h4{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--hint);margin:16px 0 6px;font-weight:700}
-.models{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.models button{border:2px solid transparent;background:var(--bg);color:var(--tx);font:inherit;font-size:14px;font-weight:600;padding:10px 8px;border-radius:10px;display:flex;align-items:center;gap:7px}
+.models{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.models button{border:2px solid transparent;background:var(--bg);color:var(--tx);font:inherit;font-size:14px;font-weight:600;padding:10px 8px;border-radius:10px;display:flex;align-items:center;gap:7px;min-width:0;text-align:left;overflow-wrap:anywhere}
 .models button.cur{border-color:var(--btn)}
 .models button i{width:10px;height:10px;border-radius:50%;flex:none}
+.models .mg{grid-column:1/-1;font-size:12px;font-weight:700;color:var(--hint);margin-top:6px}
+.mq{width:100%;border:1px solid var(--sep);background:var(--bg);color:var(--tx);font:inherit;font-size:15px;padding:9px 11px;border-radius:10px;margin-bottom:8px}
+.models [hidden]{display:none}
 .cmd{background:var(--bg);border-radius:8px;padding:10px;font:13px ui-monospace,monospace;overflow-wrap:anywhere;margin-top:8px;user-select:all}
 .copy{margin-top:8px;border:0;background:var(--btn);color:var(--btx);font:inherit;font-weight:600;padding:9px 14px;border-radius:9px}
 .bars div{display:flex;align-items:center;gap:8px;font-size:13px;margin:4px 0}
@@ -183,11 +186,48 @@ function render() {
 }
 
 // ---- detail sheet + change -------------------------------------------------------------------
+// Every model the bot's providers list, grouped by provider (when several), then maker (EU-routed ones in their
+// own group after it), newest first. Payload "pv"/"mp" (newer bots): providers, and which one lists each model.
+const MAKERS = [["Anthropic", "anthropic", "claude"], ["OpenAI", "openai", "gpt"], ["Moonshot", "moonshot", "kimi"],
+  ["xAI", "xai", "grok"], ["Z.ai", "zai", "z-ai", "glm"], ["Google", "google", "gemini", "gemma"], ["Amazon", "amazon", "nova"],
+  ["Meta", "meta", "llama"], ["Mistral", "mistral", "devstral", "magistral", "pixtral"], ["Qwen", "qwen"],
+  ["DeepSeek", "deepseek"], ["NVIDIA", "nvidia", "nemotron"], ["MiniMax", "minimax"], ["Writer", "writer", "palmyra"],
+  ["Cohere", "cohere"], ["Nous", "nousresearch", "hermes-"]];
+const PROVIDER_NAMES = {bedrock: "Bedrock", nous: "Nous", openrouter: "OpenRouter", anthropic: "Anthropic API",
+  openai: "OpenAI API", "openai-codex": "ChatGPT", copilot: "Copilot", ollama: "Ollama", zai: "Z.ai", gemini: "Gemini"};
+const prov = i => (D.mp || [])[i] ?? -1;
+const provName = k => k < 0 ? "Autres" : PROVIDER_NAMES[D.pv[k]] || D.pv[k];
+const multi = () => new Set(D.cat.map(prov)).size > 1;
+const maker = i => { const m = D.m[i].toLowerCase(); const k = MAKERS.findIndex(([, ...ks]) => ks.some(s => m.includes(s))); return k < 0 ? MAKERS.length : k; };
+const isEu = i => D.m[i].startsWith("eu.") ? 1 : 0;
+const group = i => (multi() ? 1000 * (prov(i) < 0 ? 999 : prov(i)) : 0) + 2 * maker(i) + isEu(i);
+const byNewest = (a, b) => group(a) - group(b) || fam(a) - fam(b) || labelRaw(b).localeCompare(labelRaw(a), "en", {numeric: true});
 function modelGrid(cur, allowDefault) {
-  const cat = D.cat.slice().sort((a, b) => labelRaw(b).localeCompare(labelRaw(a))).sort((a, b) => fam(a) - fam(b))
-    .filter(i => !D.m[i].startsWith("eu.") || i === cur || D.B.some(w => w.some(b => b[0] === i)));
-  return `<div class="models">${allowDefault ? `<button data-model="default" class="${cur < 0 ? "cur" : ""}"><i style="background:#64748b"></i>Défaut du profil</button>` : ""}`
-    + cat.map(i => `<button data-model="${esc(D.m[i])}" class="${i === cur ? "cur" : ""}"><i style="background:${colour(i)}"></i>${label(i)}</button>`).join("") + `</div>`;
+  const cat = D.cat.slice().sort(byNewest);
+  const groups = new Set(cat.map(group)).size > 1;
+  let html = cat.length > 12 ? `<input class="mq" id="mq" type="search" placeholder="Chercher parmi ${cat.length} modèles" autocomplete="off">` : "";
+  html += `<div class="models">${allowDefault ? `<button data-model="default" class="${cur < 0 ? "cur" : ""}"><i style="background:#64748b"></i>Défaut du profil</button>` : ""}`;
+  let last = -1;
+  for (const i of cat) {
+    if (groups && group(i) !== last) { last = group(i);
+      html += `<div class="mg">${multi() ? esc(provName(prov(i))) + " · " : ""}${esc((MAKERS[maker(i)] || ["Autres"])[0])}${isEu(i) ? " · EU" : ""}</div>`; }
+    const name = groups && isEu(i) ? labelRaw(i).replace(/ \(eu\)$/, "") : labelRaw(i);  // the heading says EU
+    const pv = prov(i) < 0 ? "" : D.pv[prov(i)];
+    html += `<button data-model="${esc(D.m[i])}" data-p="${esc(pv)}" data-q="${esc((labelRaw(i) + " " + D.m[i] + " " + pv).toLowerCase())}" class="${i === cur ? "cur" : ""}"><i style="background:${colour(i)}"></i>${esc(name)}</button>`;
+  }
+  html += `</div>`;
+  return D.cd ? html + `<div class="foot">+ ${Number(D.cd)} autres modèles, trop nombreux pour le bouton : <code>/modelmap models</code> les liste tous.</div>` : html;
+}
+function filterModels(q) {
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  let head = null, shown = 0;
+  for (const el of document.querySelectorAll("#sheet .models > *")) {
+    if (el.classList.contains("mg")) { if (head) head.hidden = !shown; head = el; shown = 0; continue; }
+    if (!el.dataset.q) continue;  // "Défaut du profil" stays
+    el.hidden = !words.every(w => el.dataset.q.includes(w));
+    shown += !el.hidden;
+  }
+  if (head) head.hidden = !shown;
 }
 const fam = i => { const m = D.m[i].toLowerCase(); const k = Object.keys(FAM).findIndex(f => m.includes(f)); return k < 0 ? 9 : k; };
 
@@ -220,10 +260,10 @@ function openSheet(key) {
 }
 function closeSheet() { $("#sheet").classList.remove("on"); $("#scrim").classList.remove("on"); tg && tg.BackButton && tg.BackButton.hide(); }
 
-function choose(model) {
+function choose(model, provider) {
   if (!pending) return;
   const name = model === "default" ? "défaut du profil" : labelRaw(D.m.indexOf(model));
-  const payload = JSON.stringify({a: "set", k: pending.kind, t: pending.target, m: model});
+  const payload = JSON.stringify(Object.assign({a: "set", k: pending.kind, t: pending.target, m: model}, provider ? {p: provider} : {}));
   const canSend = tg && tg.initData !== undefined && tg.sendData && tg.platform !== "unknown";
   const go = ok => { if (!ok) return;
     try { tg.sendData(payload); }  // closes the app; the bot applies it and replies in the chat
@@ -243,11 +283,12 @@ document.addEventListener("click", e => {
   if (b.dataset.w) { wi = +b.dataset.w; render(); }
   else if (b.dataset.tab) { tab = b.dataset.tab; render(); scrollTo(0, 0); }
   else if (b.dataset.open) openSheet(b.dataset.open);
-  else if (b.dataset.model) choose(b.dataset.model);
+  else if (b.dataset.model) choose(b.dataset.model, b.dataset.p);
   else if (b.hasAttribute("data-close")) closeSheet();
   else if (b.dataset.copy) navigator.clipboard.writeText(b.dataset.copy).then(() => b.textContent = "Copié ✓", () => b.textContent = "Sélectionne le texte ci-dessus");
   if (b) tg && tg.HapticFeedback && tg.HapticFeedback.selectionChanged();
 });
+document.addEventListener("input", e => { if (e.target.id === "mq") filterModels(e.target.value); });
 
 (async () => {
   if (tg) { tg.ready(); tg.expand(); tg.BackButton && tg.BackButton.onClick(closeSheet); }
