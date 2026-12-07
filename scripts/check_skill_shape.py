@@ -37,6 +37,12 @@ UPSTREAM_AFTER_BASELINE = {
     "hermes-agency/profiles/agency-pixel-artist/skills/pixel-frame-animation",
     "hermes-agency/profiles/agency-pixel-artist/skills/pixel-sprite-production",
     "hermes-agency/profiles/agency-pixel-artist/skills/pixel-tileset-production",
+    "hermes-academy/profiles/academy-ai-agent-instructor/skills/ai-evidence-review",     # upstream #41
+    "hermes-academy/profiles/academy-ai-agent-instructor/skills/ai-guided-study",
+    "hermes-academy/profiles/academy-ai-agent-instructor/skills/ai-learning-recap",
+    "hermes-academy/profiles/academy-ai-agent-instructor/skills/ai-profile-walkthrough",
+    "hermes-academy/profiles/academy-ai-agent-instructor/skills/ai-source-research",
+    "hermes-academy/profiles/academy-ai-agent-instructor/skills/teach-profile",
 }
 MAX_DESCRIPTION = 60          # Hermes clips longer descriptions in the skill index
 MAX_WORDS = {"skill": 650, "workflow": 750}

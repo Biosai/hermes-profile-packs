@@ -17,7 +17,7 @@ This repository is the public upstream home for reusable Hermes profile distribu
 
 This fork adds what three teams of Hermes profiles running in production learned, generalized for public use: names, accounts, numbers and history removed, and the rules each team learned the hard way kept. It adapts upstream profiles where one already owns the work and adds new profiles only where none does:
 
-- **Hermes Property** (`property-*`), a new pack: no upstream profile covers property investment under Belgian and French law. Its profiles have the same six-section SOUL as the other packs; the panel's shared rules are one skill, `panel-rules`, which every property profile ships and preloads.
+- **Hermes Property** (`property-*`), a new pack: no upstream profile covers property investment under Belgian and French law. Its profiles have a short six-section SOUL, with the Collaboration section a panel of experts needs; the panel's shared rules are one skill, `panel-rules`, which every property profile ships and preloads.
 - **Adapted Agency and Council profiles**: new role-owned skills added beside the upstream ones, each in the profile whose role owns the job and in the same shape as its neighbours (see [Adaptations](#adaptations-in-this-fork)). Upstream SOUL and skill files are never edited in place, so `capabilities/baseline.json` still holds and upstream changes merge cleanly.
 - **One new Agency profile** for work no upstream profile owned: `agency-onchain-engineer`, a smart-contract specialist.
 - **Workflows**, kept apart from skills: the runnable form of a recipe's step list. Seven are defined in `workflows/` (such as `issue-to-merge`, `after-merge`, `infra-plan-to-apply`, `property-deal-review`), with the owners the recipes already name and the pack's orchestrator coordinating; twelve more are run by a single profile. See [`docs/WORKFLOWS.md`](docs/WORKFLOWS.md).
@@ -26,7 +26,7 @@ This fork adds what three teams of Hermes profiles running in production learned
 The packs deliberately separate durable context domains. Agency executes professional work, Council supports the person, and Academy teaches. A work profile should not need private life context, a personal profile should not inherit repository state merely because both run on Hermes, and a teaching profile should not silently become a production executor.
 
 <!-- profile-counts:start -->
-Hermes Agency contains 116 professional specialists. Hermes Council contains 22 focused profiles and 90 purpose-built personal-life skills. Hermes Academy contains 30 faculty profiles and 120 purpose-built teaching skills.
+Hermes Agency contains 115 professional specialists. Hermes Council contains 22 focused profiles and 93 purpose-built personal-life skills. Hermes Academy contains 31 faculty profiles and 125 purpose-built teaching skills.
 Hermes Property contains 8 profiles and 38 role-owned skills.
 <!-- profile-counts:end -->
 
@@ -87,7 +87,7 @@ See the [complete profile matrix](docs/CAPABILITY_MATRIX.md), [capability guide 
 
 ## Start small with Team Recipes
 
-You rarely need all 175 profiles. Team Recipes are validated compositions of existing profiles for common outcomes, with `minimal`, `recommended`, and `expanded` tiers.
+You rarely need all 176 profiles. Team Recipes are validated compositions of existing profiles for common outcomes, with `minimal`, `recommended`, and `expanded` tiers.
 
 The main installer understands them directly:
 
@@ -133,7 +133,7 @@ Runtime state is never distributed. Authentication material, `.env` files, logs,
 
 ## Native personalities
 
-Each of the 176 distributions includes a curated, role-specific native Hermes
+Each of the 177 distributions includes a curated, role-specific native Hermes
 personality in addition to `SOUL.md`: professional judgment and boundaries
 remain in the SOUL, while conversational temperament, correction habits and
 voice live in the selected `/personality` preset. Fresh installs receive the

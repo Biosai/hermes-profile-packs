@@ -4,6 +4,10 @@ All notable changes to Hermes Profile Packs will be documented here.
 
 ## Unreleased
 
+### Reference-guided game development
+
+- Bundled the complete MIT-licensed `reference-to-game` toolkit and attribution in six specialist Agency profiles (Game Designer, Godot Engineer, Fullstack Engineer, Level Designer, Technical Artist, Art Director). Kept it on demand with no new automatic provider, paid-generation, or profile permission grants; retained the existing distribution identities and used the reviewed on-demand capability materializer.
+
 ### Reviewed installed-profile content updates
 
 - Added an optional, read-only-first source sync for individually approved SOUL and skill packages, with exact-file-hash approval, private atomic backups and guarded rollback. The command preserves user-added skills and leaves installed configuration, manifests, runtime state and profile versions untouched. Unlike native `hermes profile update`, it never bulk-overwrites locally different content.
@@ -33,6 +37,7 @@ All notable changes to Hermes Profile Packs will be documented here.
 - Skills shipped by several profiles have one canonical source in `shared-skills/`; `scripts/sync_shared_skills.py` writes the copies and validation holds them byte-identical.
 - The root installer and README count generator read packs from `packs.json` instead of a fixed list of three; a pack may declare its own `display_name` and recommendation `hints` there.
 - Merged upstream through #47 (Pixel Artist, native personalities, personality migration, reviewed profile sync). The nine profiles this fork adds (`agency-onchain-engineer` and the eight `property-*`) have curated personalities in the upstream template; Hermes Property moves to 0.2.0 as its profiles now ship a `config.yaml`. `scripts/check_skill_shape.py` lists upstream skills added after `capabilities/baseline.json` was frozen (`UPSTREAM_AFTER_BASELINE`), so only this fork's skills are held to its shape.
+- Merged upstream through #49 (profile evaluation workbench, AI & Agent Instructor, `reference-to-game`, simpler Agency delivery policies). `agency-onchain-engineer` follows the new Agency SOUL: no Collaboration section, the shorter working standard and definition of done, and one added line saying that an authorization to deploy directly covers testnets only. Hermes Property keeps its six-section SOUL. The evaluation runner reads its packs from `packs.json`, so `property-*` profiles can be evaluated too. `UPSTREAM_AFTER_BASELINE` gains the six AI & Agent Instructor skills. README counts regenerated: 176 profiles, 177 with Wear.
 
 ### Profile quality
 
@@ -121,3 +126,8 @@ All notable changes to Hermes Profile Packs will be documented here.
 - Added `council-steward` as the Council coordinator and minimum-context routing owner.
 - Preserved the authored `council-life-coach` and `council-fitness-coach` SOUL definitions while converting them into portable profile distributions.
 - Added repository-wide installation, validation, portability checks, CI, contribution guidance, security policy, and pack specification.
+## AI & Agent Instructor
+
+- Added `academy-ai-agent-instructor`, five focused teaching skills, and an optional bounded read-only study-source MCP.
+- Added Academy specialist routing and updated capability/count catalogues for the new profile.
+- Kept private learner state and Study Room transport outside the portable distribution.

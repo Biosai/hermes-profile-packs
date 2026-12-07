@@ -38,7 +38,9 @@ not one of the profile's jobs: it holds the rules the whole panel follows.
 
 ## Shape of a profile
 
-The profiles have the same shape as the upstream packs.
+The profiles follow the shape of the upstream packs. They keep the
+Collaboration section that upstream removed from its Agency profiles, because
+the panel answers by having its experts consult each other.
 
 - **`SOUL.md`** is short (250 to 450 words) and has exactly six sections:
   Role, Responsibilities, Working standard, Collaboration, Communication,

@@ -16,6 +16,12 @@ Profiles can be used independently or coordinated through Hermes Kanban for mult
 - **Shared collaboration rules** for cross-profile handoffs, independent review, evidence, and escalation.
 - **Selective installation** so a machine can install the complete Agency or only the roles it needs.
 
+## Reference-guided game building
+
+The `reference-to-game` on-demand skill is bundled with the **Game Designer, Godot Engineer, Fullstack Engineer, Level Designer, Technical Artist, and Art Director** profiles. It helps them inspect visual/gameplay references, preserve art direction, plan and build playable loops, and verify visual fidelity separately from functionality. It includes the upstream Python intake CLI, guidance, and optional JS runtime helpers.
+
+Source: [gokayfem/reference-to-game](https://github.com/gokayfem/reference-to-game), pinned to `6a00e491f578` (MIT, provenance and license included with each generated skill). The default example implementation is Three.js; Godot and other engines can use its engine-neutral method but have no verified upstream project generator. Paid `fal` asset calls are optional and require separate explicit authorization. The skill is not preloaded into unrelated artistic or writing roles.
+
 ## Requirements
 
 - [Hermes Agent](https://github.com/NousResearch/hermes-agent)
@@ -296,7 +302,6 @@ A profile may include additional Hermes configuration when the specialty benefit
 ```text
 .
 ├── README.md
-├── AGENCY.md
 ├── AGENTS.md
 ├── agency.json
 ├── install.py
@@ -304,45 +309,10 @@ A profile may include additional Hermes configuration when the specialty benefit
 ```
 
 - `README.md` provides installation and usage documentation.
-- `AGENCY.md` defines the shared operating model used across the profile pack.
 - `AGENTS.md` contains repository contribution instructions for coding agents and maintainers.
 - `agency.json` is the roster used by the installer.
 - `install.py` installs all, selected, or category-scoped profiles.
 - `profiles/` contains the Hermes profile distributions and their bundled skills.
-
-## Operating model
-
-Profiles are routed by responsibility and ownership. Complex tasks can move through several specialists, with each profile responsible for a bounded part of the work.
-
-A typical software delivery flow might involve:
-
-```text
-Product Manager
-      ↓
-Technical Lead / Architect
-      ↓
-Implementation Specialists
-      ↓
-Code Review / QA / Security
-      ↓
-Git Steward / Release Manager
-```
-
-A typical public launch might involve:
-
-```text
-Product Manager
-      ↓
-Launch Manager
-      ↓
-Marketing Strategist
-      ↓
-Copy / Content / Social / Brand
-      ↓
-Analytics / Customer Success
-```
-
-See [`AGENCY.md`](./AGENCY.md) for the full collaboration contract.
 
 ## Contributing
 
