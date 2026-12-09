@@ -30,7 +30,8 @@ SHARED_SKILLS = ["panel-rules"]
 SHARED_SOURCE = ROOT.parent / "shared-skills"
 FRONTMATTER_KEYS = {"name", "description", "metadata", "required_environment_variables", "required_credential_files"}
 MAX_DESCRIPTION = 60  # Hermes clips skill-index descriptions at 60 characters.
-# Upstream SOUL shape: a title and exactly these six sections, in this order.
+# SOUL shape: a title and exactly these six sections, in this order. Upstream Agency
+# dropped Collaboration (upstream #49); the panel keeps it, as its experts consult each other.
 SOUL_SECTIONS = ["## Role", "## Responsibilities", "## Working standard", "## Collaboration", "## Communication", "## Definition of done"]
 SOUL_MIN_WORDS, SOUL_MAX_WORDS = 250, 450
 SOUL_PRINCIPLE = "do not replace"  # "you prepare the real professional's work; you do not replace them"
@@ -255,7 +256,7 @@ def check_skill(label: str, skill_name: str, path: Path, defaults: dict[str, set
 
 
 def check_soul(name: str, display_name: str, soul: Path, roster: set[str]) -> list[str]:
-    """The upstream SOUL shape: a title, six sections, and no inlined shared rules."""
+    """The panel's SOUL shape: a title, six sections, and no inlined shared rules."""
     errors: list[str] = []
     text = soul.read_text(encoding="utf-8")
     lines = text.splitlines()

@@ -130,6 +130,10 @@
         {
           "name": "creative-ideation",
           "reason": "Structured ideation methods complement craft-specific procedures without introducing external services."
+        },
+        {
+          "name": "reference-to-game",
+          "reason": "Define style contracts and review visual identity through actual gameplay."
         }
       ],
       "plugins": [],
@@ -1326,6 +1330,10 @@
         {
           "name": "test-driven-development",
           "reason": "Implementation work benefits from root-cause debugging, regression evidence, and version-specific library documentation."
+        },
+        {
+          "name": "reference-to-game",
+          "reason": "Build reference-guided Three.js/TypeScript games with playable and visual verification."
         }
       ],
       "plugins": [],
@@ -1360,6 +1368,10 @@
         {
           "name": "creative-ideation",
           "reason": "Structured ideation methods complement craft-specific procedures without introducing external services."
+        },
+        {
+          "name": "reference-to-game",
+          "reason": "Design playable loops from visual/gameplay references while preserving art-direction contracts."
         }
       ],
       "plugins": [],
@@ -1429,6 +1441,10 @@
         {
           "name": "test-driven-development",
           "reason": "Implementation work benefits from root-cause debugging, regression evidence, and version-specific library documentation."
+        },
+        {
+          "name": "reference-to-game",
+          "reason": "Use reference-fidelity and playtest contracts in Godot; this is not an upstream Godot generator."
         }
       ],
       "plugins": [],
@@ -1729,6 +1745,10 @@
         {
           "name": "creative-ideation",
           "reason": "Structured ideation methods complement craft-specific procedures without introducing external services."
+        },
+        {
+          "name": "reference-to-game",
+          "reason": "Translate visual and motion references into playable spatial flow, documenting inferred layout."
         }
       ],
       "plugins": [],
@@ -3474,6 +3494,10 @@
         {
           "name": "creative-ideation",
           "reason": "Named creative methods support preproduction and pipeline alternatives; retain existing specialist implementation/export skills."
+        },
+        {
+          "name": "reference-to-game",
+          "reason": "Carry materials, color, camera, and asset identity into playable runtime scenes."
         }
       ],
       "plugins": [],
@@ -5632,6 +5656,28 @@
       "plugins": [],
       "mcps": [],
       "reason": "Retain all wrist and device-awareness skills and restricted toolsets. No shell-dependent bundle or remote account integration; capability guide explains safe discovery and offline degradation.",
+      "config_seed": false,
+      "seed_shadows": []
+    },
+    {
+      "profile": "academy-ai-agent-instructor",
+      "pack": "academy",
+      "path": "hermes-academy/profiles/academy-ai-agent-instructor",
+      "category": "technology",
+      "role": "Teaches AI fundamentals, agent design, profile inspection, and evidence-based evaluation.",
+      "existing_skills": [
+        "ai-evidence-review",
+        "ai-guided-study",
+        "ai-learning-recap",
+        "ai-profile-walkthrough",
+        "ai-source-research",
+        "teach-profile"
+      ],
+      "bundled_skills_opt_out": true,
+      "skills": [],
+      "plugins": [],
+      "mcps": [],
+      "reason": "Five focused teaching skills cover guided study, profile walkthroughs, evidence review, recaps, and source research. Native web and bounded study/eval tools support those jobs. Inline Markdown, math and Mermaid are rendered by the study chat; no artifact-building or operational tools are needed.",
       "config_seed": false,
       "seed_shadows": []
     }
