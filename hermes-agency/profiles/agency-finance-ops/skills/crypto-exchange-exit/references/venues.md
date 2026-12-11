@@ -13,9 +13,11 @@ Compare, for a person and for a company separately:
 - **Company accounts**: whether the provider onboards companies, and what it asks (registry extract, beneficial owners, accountant's letter).
 - **Fees from the fee page**: maker and taker on the exact pair, the spread on instant "buy", deposit and withdrawal fees per method and network. The trading screen is usually cheaper than instant buy.
 - **Euro stablecoin route**: bank transfer in, convert to a regulated euro stablecoin on a low-fee pair, withdraw on chain. Often the cheapest route; check the pair's fee.
+- **A zero fee that requires holding the venue's own token** is not free: it is a position in that token. Say so.
 - **Account-linked stablecoin issuers** give an IBAN tied to a wallet and mint or redeem a euro stablecoin; check the issuer's fees and whether it onboards companies.
 
 ## Before naming a venue
 1. Licence status read on the regulator's register, with the date.
 2. Fees read on the provider's own page, with the date.
 3. Restrictions for the owner's country read in the provider's own notices; press reports are second-hand.
+4. Whose account it is, before any deposit to an account the owner already has: the legal name on the account, the bank account linked for deposits, and the documents given at verification. A personal account stays personal; a company needs its own.

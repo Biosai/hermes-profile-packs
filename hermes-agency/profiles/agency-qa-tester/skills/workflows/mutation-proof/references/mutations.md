@@ -30,6 +30,10 @@ Companion to the `mutation-proof` workflow.
   soft hyphens. Never loosen digits, dates or identifiers.
 - Import the subject's own matcher instead of copying it, mutate through its widest matcher, and
   assert the mutation landed before running the check.
+- A guard built on a search command must not treat "no match" and "the search failed" alike.
+  Search tools commonly exit 0 on a match, 1 on no match and 2 on an error such as a mistyped or
+  unreadable path, so `search PATTERN path || echo clean` reports "clean" on a broken path. Branch
+  on the code, fail the guard on an error, and prove that branch red with a missing path.
 
 ## Aim each mutation at the path the fixture walks
 A mutation applied to a branch the scenario never enters stays green and reads as "guard not

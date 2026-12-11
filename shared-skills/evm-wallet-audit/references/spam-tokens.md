@@ -15,3 +15,6 @@ An explorer's "reputation: ok" flag does not prove a token is legitimate.
 - Never value, book, transfer, sell, approve, or open its link. Never "check" an airdrop by connecting a wallet.
 - Leave it out of every total and every ledger.
 - A spam token the owner already interacted with (an approval or a transfer) is a risk to report: the owner reviews and revokes approvals himself.
+
+## Address poisoning
+A tiny transfer from an address that resembles one the owner uses, landing just after a real transfer, is bait for a copy-and-paste mistake. Report it. Tell the owner never to copy an address from the transaction history: addresses come from the register.

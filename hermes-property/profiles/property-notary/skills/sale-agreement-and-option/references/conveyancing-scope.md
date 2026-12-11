@@ -17,14 +17,16 @@ The region decides several rules; establish it first (setting
   whether it can be assigned or exercised by a third party.
 - **The public sale**: the **auction conditions** (*cahier des charges*) are
   read line by line: auction fees, occupancy, condition of the property,
-  excluded warranties, payment deadlines, overbid, co-ownership clause. What
-  the buyer does not negotiate, the buyer must read. Sales are listed on the
+  excluded warranties, payment deadlines, bidding rules, co-ownership clause.
+  What the buyer does not negotiate, the buyer must read. A judicial public
+  sale in Belgium is a single session with no overbid. Sales are listed on the
   notaries' public platform (Biddit in Belgium).
 - **Co-ownership**: in principle the law puts on the buyer certain works and
   calls for funds voted before the sale, but it is a **default** rule: in a
   private sale it is negotiated; in a public sale the clause is in the auction
   conditions, it is **read**, not presumed (in Belgium, Code civil, art. 3.94,
-  § 2: read the version in force). Without the co-ownership manager's
+  § 2: read the version in force). Some points allow no contrary clause
+  (skill `co-ownership-file`). Without the co-ownership manager's
   (*syndic*) file, **no ceiling price** on a flat.
 - **Sale by units**: the basic deed (*acte de base*, the co-ownership's master
   deed) and the co-ownership regulations are the condition of a separate

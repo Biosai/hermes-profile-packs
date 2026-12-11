@@ -9,6 +9,8 @@
 
 A close with a missing statement is reported as "closed except <account>", never as closed.
 
+Under version control, check that an entry's commit is on the books' default branch before reporting it as booked: a commit pushed to a branch after its change request was merged lands nowhere.
+
 ## Tax options brief
 For a tax question, especially one that crosses countries. The brief prepares the owner's conversation with an accountant or tax adviser; it does not replace it.
 
