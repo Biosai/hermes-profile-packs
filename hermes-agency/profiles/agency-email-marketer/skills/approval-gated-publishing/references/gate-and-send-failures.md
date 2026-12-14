@@ -16,6 +16,12 @@ Each case ends the same way: stop, say what happened, and leave the next move to
 - Read each item back from the platform and compare its send time, with its time zone, with the intended one before saying "scheduled".
 - If they differ, give the actual date and its consequence first, then the fix, and accept the owner's call.
 
+## Drafts pile up
+- A draft the owner declines is recorded as skipped, with the reason, so that a queue or a schedule stops offering it again.
+- With several stale drafts pending for one platform, propose the newest and name the skipped ones, each with the short reply that would publish it.
+- Hold a draft that promotes a feature that is not live yet.
+- A broad "finish posting" covers the remaining platforms of the current draft only.
+
 ## Reporting states
 - "Queued" or "handed off" is not "published". "Published" needs the live link, opened and checked.
 - Silence, a reaction or a relayed "looks good" is not an approval: the item stays "awaiting approval".

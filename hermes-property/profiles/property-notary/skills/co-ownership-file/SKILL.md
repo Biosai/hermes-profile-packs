@@ -49,11 +49,11 @@ sets it: `hermes config set skills.config.<key> <value>` (one profile:
    disputes, debts of the co-ownership.
 3. **Read the general meetings**: works voted (amount, schedule, the unit's
    share), works discussed but not voted, proceedings.
-4. **Who pays what after the sale**: in Belgium, the law splits between seller
-   and buyer the expenses voted before the sale (Code civil, art. 3.94, § 2 —
-   read the version in force), but it is a **default** rule: in a private sale
-   it is negotiated; in a public sale the clause in the auction conditions
-   prevails. Read the clause.
+4. **Who pays what after the sale**: in Belgium (Code civil, art. 3.94 — read
+   the version in force), unless the parties agree otherwise the **buyer**
+   bears the works and calls for funds decided before the sale and called after
+   it. Some points allow no contrary clause: `references/charges-on-sale.md`.
+   Read the clause; in a public sale it is in the auction conditions.
 5. **Basic deed and regulations**: private and common parts, shares, use of
    the units, restrictions on use (short-term letting, professional
    activity).

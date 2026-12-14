@@ -51,9 +51,13 @@ sets it: `hermes config set skills.config.<key> <value>` (one profile:
    area, number of dwellings, planning compliance, soil. What is excluded, the
    buyer bears.
 6. **Co-ownership**: the clause on works and calls for funds voted before the
-   sale. The legal rule is a default rule; the clause in the conditions
-   prevails. Read it, do not presume it (skill `co-ownership-file`).
-7. **Overbid (*surenchère*), bidding conditions, guarantees to provide**.
+   sale. Where the law allows a clause, the one in the conditions prevails.
+   Read it, do not presume it (skill `co-ownership-file`).
+7. **Bidding conditions and guarantees to provide.** In Belgium a judicial
+   public sale (seizure, protected persons, insolvency) is a single session
+   with **no overbid** (*surenchère*), and its conditions may carry a financing
+   condition (Code judiciaire, art. 1587 and 1193: read the version in force).
+   For a voluntary sale, read what the conditions say.
 8. **Cost** everything the conditions put on the winning bidder and pass it to
    `property-investment-partner` for the ceiling price.
 

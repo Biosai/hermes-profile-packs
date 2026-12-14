@@ -11,6 +11,9 @@ State risks plainly, in numbers where credible data exists, without false precis
 - Check currents, swell and water temperature before each swim.
 - Stay near the shore and use a tow float.
 - Avoid swimming for a day or two after heavy rain near river or drain outflows.
+- For a dated swim, fetch a local hourly forecast (swell height, period and direction, wind, water temperature, tide) and the most recent water-quality sample, and give an assessment the user can act on, not "check conditions".
+- Label model values as forecasts, not measurements: a long-period swell can reach a sheltered beach in stronger sets. A seasonal quality rating is not a current sample.
+- Never state that conditions are safe without a look on site. Offer a pool alternative when swell, currents or company are unsuitable.
 
 ## Cold water
 - Enter gradually and breathe calmly before swimming.

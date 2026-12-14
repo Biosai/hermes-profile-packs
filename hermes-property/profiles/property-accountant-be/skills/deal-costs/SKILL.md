@@ -58,8 +58,9 @@ sets it: `hermes config set skills.config.<key> <value>` (one profile:
    conditions quoted, or an assumption marked as such.
 5. **Treat costs that depend on the price** as functions of the price, not
    fixed amounts: they move with the bid.
-6. **Mixed structure**: acquisition costs apply to what is bought, not to the
-   full price of a deal where part stays under option.
+6. **Mixed structure** (part bought, part under option): do not presume the
+   base of the acquisition costs. Compute both (the part bought; the whole
+   price) until `property-notary` confirms which one the deeds give.
 
 ## Decision rules
 

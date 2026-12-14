@@ -19,5 +19,10 @@ Ethereum, Arbitrum, Optimism, Base, Polygon, BNB Smart Chain, Avalanche C-Chain,
 ## Portfolio viewers
 A public portfolio page (for example DeBank) renders with JavaScript: load it in the browser and wait several seconds. It gives a USD total per chain, protocol positions (supplied, borrowed, health factor) and exchange labels on counterparties. Confirm each position on chain before reporting it.
 
+## Pricing
+- Price by token identity (the contract or denomination), not by ticker: after a rebrand, a ticker can still point at the old token.
+- Wrapped and receipt tokens often have no market pair of their own: price them off the underlying asset and say so.
+- A token with no price is listed as "unpriced", never as 0. A chain whose endpoint failed is "not read", never "empty".
+
 ## Probes
 Write each probe as a script file and save every response to a file before parsing. A probe that failed is reported as a failed source, not as an empty result.

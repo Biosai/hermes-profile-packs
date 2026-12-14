@@ -19,6 +19,11 @@ All notable changes to Hermes Profile Packs will be documented here.
 - Made curated personality sources and deterministic configuration materialization part of the authoring standard, including updates to BotFather and regression coverage. Existing installed profiles preserve their local `config.yaml` unless a user explicitly approves a scoped migration.
 - Completed two matched, bounded Parenting Coach live model comparisons (four successful native executions): confirmed actual overlay delivery and modest improvements in focus/precision. No blanket behavioral certification or automatic installation is claimed.
 
+### Changed (fork)
+
+- **Hermes Property, corrected against the primary texts it cites.** Co-ownership charges on a sale: the incoming owner bears the listed debts unless the parties agree otherwise, with three points that allow no contrary clause (new `co-ownership-file/references/charges-on-sale.md`; Belgian Code civil, art. 3.94). Judicial public sales are a single session with no overbid (Code judiciaire, art. 1587 and 1193). The base of acquisition costs in a mixed purchase-and-option structure is no longer asserted without a source: both are computed until the notary confirms one. Short-term letting income is researched as a range before the owner is asked.
+- **Lessons from use, added to the references of skills this fork owns:** network choice and set-day fees when leaving an exchange, whose an existing exchange account is, address poisoning, pricing by token identity, an entry is booked only once its commit is on the default branch, exact-match exclusion of internal accounts and unregistered event parameters, declined and stale drafts, search guards that tell "no match" from "search failed", dated open-water swims, and "send as" addresses relayed through another provider.
+
 ### Added (fork)
 
 - Distilled three Hermes teams running in production into public, generalized content, adding to upstream profiles wherever one already owned the job:

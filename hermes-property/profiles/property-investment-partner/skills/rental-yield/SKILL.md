@@ -54,9 +54,10 @@ sets it: `hermes config set skills.config.<key> <value>` (one profile:
    - if the region publishes an **indicative rent grid**, read it on the
      official site, with its date; do not estimate it;
    - otherwise, at least four named comparable listings;
-   - short-term: a nightly price and an occupancy rate usually have no
-     reliable public source; present them as **scenarios**, never as a
-     measurement;
+   - short-term: research a nightly-price range and occupancy scenarios from
+     dated, comparable sources before asking the owner for figures. Keep
+     estimate, asking rate and collected result apart (a blocked calendar is
+     not a booking); present them as **scenarios**, never as a measurement;
    - shared housing: only where demand is shown (listings, platforms, nearby
      institutions).
 4. **List the costs**: property tax, insurance, maintenance, management,

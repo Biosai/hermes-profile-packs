@@ -18,8 +18,10 @@ partial sales and mixed structures have been tested.
   discount on the asking price and a resale premium apply to two different
   bases; mixing them distorts the ceiling price both ways.
 - **A purchase option is a different regime, not a cheaper purchase.**
-  Acquisition costs apply to what is bought, not to the full price of a deal
-  where part stays under option. The duties on a structure under option depend
+  In a mixed structure (part bought, part under option) the base of the
+  acquisition costs is not presumed: it follows the deeds actually signed.
+  Compute both bases (the part bought; the whole price) until `property-notary`
+  confirms one. The duties on a structure under option depend
   on its drafting and on who finally buys: present them as scenarios, with
   conditions checked by `property-accountant-be` and `property-notary`.
   Applying them wrongly rejects a good deal; omitting them wrongly accepts a
