@@ -175,12 +175,21 @@ def check_template(label: str, text: str, body: str) -> list[str]:
     return errors
 
 
-def check_references(label: str, folder: Path, text: str, procedure: str) -> list[str]:
-    """A skill folder holds SKILL.md and, optionally, references/*.md linked from its Procedure."""
+def check_skill_files(label: str, folder: Path, text: str, procedure: str) -> list[str]:
+    """Validate the skill's references and optional bundled Python tools."""
     errors: list[str] = []
-    extra = sorted(p.name for p in folder.iterdir() if p.name not in {"SKILL.md", "references"})
+    extra = sorted(p.name for p in folder.iterdir() if p.name not in {"SKILL.md", "references", "scripts"})
     if extra:
-        errors.append(f"{label}: only SKILL.md and references/ belong in a skill directory, found {extra}")
+        errors.append(f"{label}: unexpected skill files {extra}; use SKILL.md, references/ or scripts/")
+    scripts = folder / "scripts"
+    if scripts.is_symlink() or (scripts.exists() and not scripts.is_dir()):
+        errors.append(f"{label}: scripts must be a local directory")
+    elif scripts.is_dir():
+        for item in sorted(scripts.iterdir()):
+            if item.name == "__pycache__" and item.is_dir() and not item.is_symlink():
+                continue
+            if item.is_symlink() or not item.is_file() or item.suffix != ".py":
+                errors.append(f"{label}: scripts/ holds Python source files only, found {item.name}")
     linked = set(REFERENCE_RE.findall(procedure))
     references = folder / "references"
     present: set[str] = set()
@@ -251,7 +260,7 @@ def check_skill(label: str, skill_name: str, path: Path, defaults: dict[str, set
                 errors.append(f"{label}: {field} must be a list")
     text = path.read_text(encoding="utf-8")
     errors.extend(check_template(label, text, body))
-    errors.extend(check_references(label, path.parent, text, section(body, "## Procedure")))
+    errors.extend(check_skill_files(label, path.parent, text, section(body, "## Procedure")))
     return errors
 
 

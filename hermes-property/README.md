@@ -58,6 +58,9 @@ the panel answers by having its experts consult each other.
   skill's folder, linked from its Procedure: the regimes to examine, the
   planning rules by region, the official sources, the legal domains covered,
   the price bases, and so on.
+- **Bundled Python tools** live in the skill's `scripts/` directory.
+  `property-lawyer` includes free publisher lookups for the Flemish Codex and
+  EU legislation. See the [CLI and local MCP setup](profiles/property-lawyer/skills/primary-law-sources/references/publisher-lookups.md).
 
 ## How the profiles work together
 
