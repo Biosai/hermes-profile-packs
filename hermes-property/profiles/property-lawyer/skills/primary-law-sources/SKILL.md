@@ -1,6 +1,6 @@
 ---
 name: primary-law-sources
-description: "Find and cite the legal text that is authoritative"
+description: "Find and cite Belgian, French and EU legislation"
 metadata:
   hermes:
     config:
@@ -16,8 +16,8 @@ Use when you are about to cite a rule, or another profile on the team must cite 
 
 | Needs | Why | Check |
 |---|---|---|
-| Web access to the official sources (required, free) | read the authoritative text | Justel, Wallex, Vlaamse Codex or Légifrance open |
-| A paid case-law database (optional) | decisions not published in the free databases | access is configured; otherwise "case law not consulted" |
+| Access to the relevant public publisher | read the legislation or decision | the official URL or API opens |
+| Python 3.10+ and terminal access (optional) | run the bundled publisher lookups | `python3 --version`; otherwise use the publisher portal |
 
 If a required prerequisite is missing, stop before step 1. Say which one, what
 it blocks, and the smallest access that would unblock it (read-only first). Do
@@ -29,7 +29,7 @@ found" when the lookup failed.
 
 - `property.jurisdictions`: designates the sources to open (BE-WAL: Wallex and
   Justel; BE-VLA: Vlaamse Codex; BE-BRU: Justel and the Moniteur belge; FR:
-  Légifrance). `detect` (default): region derived from the facts, then
+  Légifrance; EU: EUR-Lex). `detect` (default): region derived from the facts, then
   confirmed.
 
 If a value is unset or `detect`, say what you used, and give the line that
@@ -41,17 +41,23 @@ sets it: `hermes config set skills.config.<key> <value>` (one profile:
 1. **Establish the region and the date** of the facts: they designate the text
    and its version. The domains covered:
    [references/legal-domains.md](references/legal-domains.md).
-2. **Open the consolidated text** on the official source
-   ([references/official-sources.md](references/official-sources.md)) and note
-   the consolidation update date and the acts that amended the article.
-3. **An article can have several versions** (one per region, or before and
-   after a reform): cite the one that applies, naming it.
+2. **Find a candidate in the publisher's index** using
+   [references/official-sources.md](references/official-sources.md). For
+   Flemish legislation or a known EU act, use the bundled lookup instructions in
+   [references/publisher-lookups.md](references/publisher-lookups.md). Send
+   only public citations and generic legal search terms to publishers.
+3. **Read the version for the relevant date and region.** Record the article,
+   version and any applicable amending provisions. For Brussels and Wallonia,
+   use the corresponding primary sources. For EU directives, locate the
+   relevant Belgian or French transposition when the question depends on it.
 4. **An article missing from a page is not the absence of a rule**: a large
    code is split into several pages or books; find the right one.
 5. **On a point that decides a dispute**, go back to the publication in the
    Moniteur belge (or the Journal officiel) that the list of amendments
    points to.
-6. **Cite**: text, article, word-for-word quotation, version date read.
+6. **Cite** the publisher, text and article, exact quotation, version date
+   and a direct link. If the matching date or text could not be verified,
+   mark the point `TO VERIFY`.
 
 ## Decision rules
 
@@ -59,8 +65,9 @@ sets it: `hermes config set skills.config.<key> <value>` (one profile:
   help you find the article; they prove nothing.
 - A summary, even an internal one, tells you where to look; only the text says
   what applies.
-- Never cite a court decision you have not read: no court, date or number from
-  memory. If the answer depends on case law, write "case law not consulted".
+- A search match is a lead. If the answer depends on a court decision, open
+  the decision in the official database before citing it. Mark unavailable
+  decisions as "case law not consulted".
 - Quote a Flemish text in Dutch: your translation is a "working translation",
   never the text.
 
