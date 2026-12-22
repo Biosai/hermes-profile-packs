@@ -78,14 +78,18 @@ Edit the definition, never the rendered `SKILL.md`: the check fails on a hand ed
 
 The rendered skill tells the coordinator, per `delivery.board`:
 
-- **`hermes-kanban`**: create one card per step with `kanban_create` (assignee = the step's profile, `skills` = its skills, `parents` = the cards of its `needs`). The dispatcher starts each card when its parents are done. A human step is a card assigned to the coordinator, blocked with `kanban_block(kind="needs_input")` until the human answers. A failed check blocks its card; the coordinator creates a fix card for the `on_fail` profile, links it as the check card's parent, and unblocks the check card, which reruns once the fix is done.
+- **`hermes-kanban`**: create one card per step with `kanban_create` (assignee = the step's profile, `skills` = its skills, `parents` = the cards of its `needs`). The dispatcher starts each card when its parents are done. A human step is a card assigned to the coordinator, blocked with `kanban_block(kind="needs_input")` until the human answers. A failed check blocks its card, which keeps every later step closed while the coordinator opens a new round (below).
 - **`none` or `tracker`**: run the steps in dependency order and stop at human steps. A step reaches its profile the way `delivery.handoff` says: `profile-turn` (one non-interactive turn of that profile, `hermes -p <profile> chat -Q -s <skills> --query-file <brief file>`, whose reply is the step's output), `channel` (a message in that profile's channel) or `owner-relay` (the owner passes the brief on).
 
 A step whose profile is not installed is never run by another profile: the workflow is reported blocked at that step.
 
 ## When a step sends the work back
 
-A verdict belongs to the head it was given on. After a fix, every step that depends on the fixed step runs again on the new head, including checks that had already passed: a pass on an older head is void, so the merge gate never judges a stale review or a stale test run. Rounds are counted per target step; after `max_fix_rounds` the coordinator stops and asks the owner with the findings of every round. A human who answers "change this" sends the work back to the step named in `on_reject`; a plain no stops the workflow.
+A verdict belongs to the head it was given on. After a fix, every step that depends on the fixed step runs again on the new head, including checks that had already passed: a pass on an older head is void, so the merge gate never judges a stale review or a stale test run. A human's go is void too. Rounds are counted per target step, the first run being round 1; after `max_fix_rounds` the coordinator stops and asks the owner with the findings of every round. A human who answers "change this" sends the work back to the step named in `on_reject`; a plain no stops the workflow.
+
+On a board, a round is a set of new cards: one for the fixed step, and one for each step after it that had already started. The coordinator links them to the cards still waiting, and only then closes the failed card. The order matters. Closing it first would open the merge gate before the new checks exist, and unblocking it to run again would, the second time, send it to `triage`, where Hermes parks a card blocked twice for the same reason.
+
+`scripts/verify_workflows_on_kanban.py --hermes-source <Hermes checkout>` runs every definition through this procedure on a real, temporary Kanban board: failed checks, checks still running when another fails, a check that never passes, and a human's change request. It fails if any step starts on a missing or stale result. Workers and the human are scripted, so it proves the procedure, not that a given model follows it.
 
 ## Fewer profiles than roles
 

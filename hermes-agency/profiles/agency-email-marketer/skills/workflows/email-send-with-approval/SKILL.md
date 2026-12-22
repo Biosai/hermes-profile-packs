@@ -47,7 +47,7 @@ The owner approves the exact campaign and audience, captured the way `publishing
 Schedule or send exactly the approved campaign to the approved audience, then read each message back and compare its status and send time with the approved ones. An unexpected error on a send call goes to the owner, not to a retry on another endpoint.
 
 ### When a step sends the work back
-A verdict belongs to the head it was given on. After a fix, every step that depends on the fixed step runs again on the new head, including checks that had already passed: a pass on an older head is void. Count the rounds per target step. After 3 rounds on the same step, stop and ask the owner through `owner.channel`, with the findings of every round, instead of starting another.
+A verdict belongs to the head it was given on. After a fix, every step that depends on the fixed step runs again on the new head, including checks that had already passed: a pass on an older head is void, and so is a human's go. Count the rounds per target step, its first run being round 1. After 3 rounds on the same step, stop and ask the owner through `owner.channel`, with the findings of every round, instead of starting another.
 
 ## Prerequisites
 | Needs | Why | Check |
@@ -70,10 +70,17 @@ Current values appear in the `[Skill config]` block when this skill loads; an un
 
 ## Run it
 ### On a Hermes Kanban board (`delivery.board: hermes-kanban`)
-1. Create every card up front, in step order, with `kanban_create`: title `email-send-with-approval: <step> — <work item>`, `assignee` the step's profile, `skills` the step's skills (plus the ones every step loads, and any extra skill whose condition holds), `parents` the cards of its After steps, and a body with the step's instructions, what it must produce and a link to the work item. For a step with an "On failure" target, the body also says: on a problem, comment the findings and block the card instead of completing it. The dispatcher starts each card when its parents are done.
-2. A human step is a card assigned to you. When it starts, ask through `owner.channel` and block it with `kanban_block(kind="needs_input")`. On a go, comment the answer verbatim and complete the card; a human action (such as a merge) is complete only once you have verified it happened. On a change request, comment it verbatim and follow the step's "On a change request" line. On a plain no, comment it, leave the card blocked, and report the workflow stopped at that step.
-3. An optional step whose condition does not hold is completed with `skipped: <reason>`, so the steps after it proceed.
-4. A step with an "On failure" target that finds a problem comments its findings and blocks its card. Create a fix card for the target step's profile with the findings, make it a parent of the checking card (`kanban_link(parent_id=<fix>, child_id=<check>)`), and unblock the checking card (`kanban_unblock`): it waits until the fix is done, then runs again. For every other step that depends on the fixed step and already completed, create a new card (same title plus `— round <n>`) with the fix card as parent, so it runs again on the new head.
+1. Create every card up front, in step order, with `kanban_create`: title `email-send-with-approval: <step> — <work item>`, `assignee` the step's profile, `skills` the step's skills (plus the ones every step loads, and any extra skill whose condition holds), `parents` the cards of its After steps, and a body with the step's instructions, what it must produce and a link to the work item. The dispatcher starts each card when its parents are done. Two kinds of step need one more line in the body:
+   - with an "On failure" target: on a problem, comment the findings and block the card with a reason starting `FAILED:` instead of completing it;
+   - optional: check the condition first, and when it does not hold complete the card with `skipped: <reason>`.
+2. A human step is a card assigned to you. When it starts, ask through `owner.channel` and block it with `kanban_block(kind="needs_input")`. On a go, comment the answer verbatim and complete the card; a human action (such as a merge) is complete only once you have verified it happened. On a change request, comment it verbatim and open a new round (4). On a plain no, comment it, leave the card blocked, and report the workflow stopped at that step.
+3. A card blocked for any other reason, such as missing access, is not a failed check: resolve it, then `kanban_unblock` it.
+4. A `FAILED:` card or a change request opens a new round. Do this from your own session, not from a card's run, and in this order, so the steps after it stay closed throughout:
+   1. Wait until the other checks of the round have finished; their findings go into the same fix.
+   2. Create a new card for the target step's profile, with every finding and the request or branch to change. If the findings name different targets, use the earliest step.
+   3. Create a new card for every step after the target that has already started, passed or not, human steps included. Its `parents` are the newest card of each of its After steps. Title: the same plus `— round <n>`.
+   4. Link those new cards to the cards that have not started: for each of their After steps that has a new card, `kanban_link(parent_id=<new card>, child_id=<waiting card>)`.
+   5. Last, complete the failed or rejected cards with `FAILED, superseded by <new card>`. Never unblock them to run again: Hermes parks a card blocked twice for the same reason in `triage`.
 
 ### Without a board (`delivery.board: none` or `tracker`)
 Run the steps in dependency order. A step that names your own profile is yours to do. Hand every other step to its profile the way `delivery.handoff` says:
