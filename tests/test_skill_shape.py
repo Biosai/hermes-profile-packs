@@ -113,6 +113,15 @@ class ShapeTests(unittest.TestCase):
             broken = WORKFLOW.replace("## Done when\n- It is done.\n", "")
             self.assertTrue(self.problems(self.repo(tmp, workflow=broken)))
 
+    def test_a_simple_skill_needs_no_portability_sections(self):
+        simple = ("---\nname: demo\ndescription: \"Do a demo thing\"\n---\n# Demo\n\nUse when a demo is needed.\n\n"
+                  "## Procedure\n1. Do it.\n\n## Quality gate\nDone when it is done.\n")
+        needy = simple.replace("---\n# Demo", "metadata:\n  hermes:\n    prerequisites:\n      commands: [gh]\n---\n# Demo")
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual([], self.problems(self.repo(tmp, skill=simple)))
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertIn("no '## Prerequisites' section", " ".join(self.problems(self.repo(tmp, skill=needy))))
+
     def test_the_repository_passes(self):
         self.assertEqual(0, shape.main([]))
 

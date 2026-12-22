@@ -201,6 +201,17 @@ class RoleAssignmentTests(unittest.TestCase):
         self.assertIn("After 3 rounds on the same step, stop and ask the owner", text)
         self.assertIn("the human named by `delivery.merge_policy`", text)
 
+    def test_a_new_round_gates_the_waiting_steps_before_the_failed_card_closes(self):
+        # scripts/verify_workflows_on_kanban.py proves this order on a real board; keep the text in step.
+        skill = "skills/workflows/issue-to-merge/SKILL.md"
+        text = (ROOT / "hermes-agency/profiles/agency-orchestrator" / skill).read_text(encoding="utf-8")
+        order = ["Wait until the other checks", "Create a new card for the target step's profile",
+                 "Create a new card for every step after the target", "Link those new cards", "Last, complete the failed"]
+        self.assertEqual(sorted(text.index(o) for o in order), [text.index(o) for o in order])
+        self.assertNotIn("unblock the checking card", text)
+        no_loop = (ROOT / "hermes-property/profiles/property-coordinator/skills/workflows/property-deal-review/SKILL.md")
+        self.assertNotIn("opens a new round", no_loop.read_text(encoding="utf-8"))
+
     def test_a_runner_with_a_separate_reviewer_hands_over_only_the_review(self):
         text = sync_workflows.render_for(
             ROOT, "contract-change",

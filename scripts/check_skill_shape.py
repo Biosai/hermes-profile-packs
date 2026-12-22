@@ -3,12 +3,14 @@
 
 Upstream role skills are a title, a line starting "Use when", then `## Procedure`,
 usually `## Decision rules`, and `## Quality gate`, in 150-600 words. Skills added
-here keep that shape and add the portability sections of docs/PORTABLE_SKILLS.md:
+here keep that shape:
 
-    skill      # Title / Use when ... / ## Prerequisites / ## Configuration (when it
-               reads settings) / ## Procedure / ## Decision rules / ## Quality gate
-    workflow   # Title / ## Trigger / ## Prerequisites / ## Configuration (when it
-               reads settings) / ## Steps / ## Decision rules / ## Done when
+    skill      # Title / Use when ... / ## Procedure / ## Decision rules / ## Quality gate
+    workflow   # Title / ## Trigger / ## Steps / ## Decision rules / ## Done when
+
+Two portability sections (docs/PORTABLE_SKILLS.md) come before the procedure, only when
+they apply: `## Prerequisites` when the skill declares credentials or commands it needs,
+`## Configuration` when it reads settings. `## Decision rules` may be left out of a skill.
 
 A hand-written workflow is a SKILL.md under skills/workflows/ without
 references/workflow.yaml (those are rendered by sync_workflows.py and skipped here).
@@ -31,9 +33,13 @@ GENERATED = {"capabilities", "software-development", "research", "productivity",
              "autonomous-ai-agents", "web", "academy-continuing-education"}
 MAX_DESCRIPTION = 60          # Hermes clips longer descriptions in the skill index
 MAX_WORDS = {"skill": 650, "workflow": 750}
-SKILL_SECTIONS = ["## Prerequisites", "## Procedure", "## Decision rules", "## Quality gate"]
-WORKFLOW_SECTIONS = ["## Trigger", "## Prerequisites", "## Steps", "## Decision rules", "## Done when"]
-ALLOWED = {"skill": {*SKILL_SECTIONS, "## Configuration"}, "workflow": {*WORKFLOW_SECTIONS, "## Configuration"}}
+# Every section of each shape, in order. The optional ones are left out when they say nothing.
+SECTIONS = {
+    "skill": ["## Prerequisites", "## Configuration", "## Procedure", "## Decision rules", "## Quality gate"],
+    "workflow": ["## Trigger", "## Prerequisites", "## Configuration", "## Steps", "## Decision rules", "## Done when"],
+}
+OPTIONAL = {"skill": {"## Prerequisites", "## Configuration", "## Decision rules"},
+            "workflow": {"## Prerequisites", "## Configuration"}}
 # Words that mark one team's past incident rather than a rule anyone can use.
 RESIDUE = re.compile(r"\b(?:once (?:produced|caused|cost|led|shipped|broke)|last (?:week|month|year)|"
                      r"in (?:19|20)\d\d\b|\(\d{1,2}/\d{1,2}/\d{2,4}\))", re.IGNORECASE)
@@ -83,25 +89,28 @@ def check(path: Path, root: Path, registry: set[str]) -> list[str]:
     description = str(front.get("description") or "")
     if not description or len(description) > MAX_DESCRIPTION:
         errors.append(f"{rel}: description must be 1-{MAX_DESCRIPTION} characters (has {len(description)})")
-    keys = [c.get("key") for c in (((front.get("metadata") or {}).get("hermes") or {}).get("config") or [])]
+    hermes = (front.get("metadata") or {}).get("hermes") or {}
+    keys = [c.get("key") for c in hermes.get("config") or []]
+    needs = (front.get("required_environment_variables") or front.get("required_credential_files")
+             or (hermes.get("prerequisites") or {}).get("commands"))
     for key in keys:
         if key not in registry:
             errors.append(f"{rel}: setting {key!r} is not in docs/PORTABLE_SKILLS.md")
         elif f"`{key}`" not in body:
             errors.append(f"{rel}: declares setting {key!r} but the body never says what it changes")
     headings = re.findall(r"^## .*$", body, re.M)
-    wanted = WORKFLOW_SECTIONS if kind == "workflow" else SKILL_SECTIONS
-    for heading in wanted:
-        if heading not in headings:
+    for heading in SECTIONS[kind]:
+        if heading not in headings and heading not in OPTIONAL[kind]:
             errors.append(f"{rel}: missing section {heading!r}")
+    if needs and "## Prerequisites" not in headings:
+        errors.append(f"{rel}: declares credentials or commands but has no '## Prerequisites' section")
     if keys and "## Configuration" not in headings:
         errors.append(f"{rel}: reads settings but has no '## Configuration' section")
     for heading in headings:
-        if heading not in ALLOWED[kind]:
+        if heading not in SECTIONS[kind]:
             errors.append(f"{rel}: section {heading!r} is not part of the {kind} shape (fold it in, or move it to references/)")
-    order = [h for h in headings if h in ALLOWED[kind]]
-    at = wanted.index("## Prerequisites") + 1          # Configuration comes right after Prerequisites
-    expected = [h for h in (wanted[:at] + ["## Configuration"] + wanted[at:]) if h in order]
+    order = [h for h in headings if h in SECTIONS[kind]]
+    expected = [h for h in SECTIONS[kind] if h in order]
     if order != expected:
         errors.append(f"{rel}: sections are out of order (expected {', '.join(expected)})")
     if kind == "skill" and not re.search(r"^Use when ", body, re.M):
