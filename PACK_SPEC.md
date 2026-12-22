@@ -99,7 +99,7 @@ Recipe installation must reuse the normal Profile Packs/Hermes distribution path
 A profile is extended by adding a skill folder, never by editing a baselined file. An added skill has the shape of the skills around it, so a reader cannot tell which came later:
 
 - a title, one line starting "Use when", then `## Procedure`, `## Decision rules` and `## Quality gate`, in at most 650 words; detail goes to `references/` inside the skill folder;
-- `## Prerequisites`, and `## Configuration` when it reads settings, come before the procedure. They are this repository's portability convention (`docs/PORTABLE_SKILLS.md`): what differs between teams is a setting from one shared registry, and missing access stops the skill cleanly;
+- `## Prerequisites` when it needs access or tools, and `## Configuration` when it reads settings, come before the procedure; a simple skill has neither. They are this repository's portability convention (`docs/PORTABLE_SKILLS.md`): what differs between teams is a setting from one shared registry, and missing access stops the skill cleanly;
 - one skill per job and one home per rule: a skill names the skill that owns a rule instead of restating it, and lives in the profile whose role owns the job;
 - no story from one team's past, no tool, vendor, chat platform or country assumed without a setting or a stated prerequisite.
 

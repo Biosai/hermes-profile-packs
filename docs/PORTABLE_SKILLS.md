@@ -66,7 +66,7 @@ A value does not promise a tool-specific procedure. Skills give commands as exam
 
 ## 2. Prerequisites, declared and checked
 
-A skill that needs access says so before it starts, and stops cleanly without it.
+A skill that needs access or tools says so before it starts, and stops cleanly without them. A skill that needs neither has no Prerequisites section.
 
 **In the frontmatter**, declare what Hermes can check:
 
@@ -105,21 +105,21 @@ A prerequisite that depends on a setting is conditional: "GA4 access, when `grow
 
 ## 4. Shape
 
-An added skill looks like the upstream skills beside it, with the two portability sections first:
+An added skill looks like the upstream skills beside it, with the portability sections first, when they apply:
 
 ```
 # Title
 
 Use when <one sentence>.
 
-## Prerequisites      what it needs, why, how to check; then the stop rule
+## Prerequisites      only when it needs access or tools: what, why, how to check; then the stop rule
 ## Configuration      only when it reads settings: how each value changes the procedure
 ## Procedure          numbered steps
 ## Decision rules     the rules that settle the hard cases
 ## Quality gate       when the work is done and what the deliverable contains
 ```
 
-At most 650 words; longer detail (per-tool commands, per-format syntax, checklists) goes to `references/` in the skill folder and is linked from the step that needs it. A hand-written workflow uses `## Trigger`, `## Prerequisites`, `## Configuration`, `## Steps`, `## Decision rules`, `## Done when`, in at most 750 words.
+At most 650 words; longer detail (per-tool commands, per-format syntax, checklists) goes to `references/` in the skill folder and is linked from the step that needs it. A hand-written workflow uses `## Trigger`, `## Prerequisites` and `## Configuration` when they apply, `## Steps`, `## Decision rules`, `## Done when`, in at most 750 words.
 
 - One home per rule: name the skill that owns a rule instead of restating it, and start from an upstream skill of the same profile when one covers the basics.
 - Rules, not stories: no sentence about what once happened to one team.
