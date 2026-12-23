@@ -869,6 +869,571 @@
       "adaptations": {},
       "review": "Original pinned self-contained skill, with MIT license and REVIEW.md. No automatic network or paid services.",
       "install_path": "skills/capabilities/reference-to-game"
+    },
+    "create-game-assets": {
+      "name": "create-game-assets",
+      "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+      "commit": "19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+      "path": "skills/disciplines/create-game-assets",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "author": "awesome-gamedev-agent-skills contributors",
+      "upstream_files": {
+        "SKILL.md": "36cd246a434fefe1e36feff066597a6268d9f63364bee387ee65a22f03838b5d",
+        "agents/openai.yaml": "b5ff9e75ab8a845324d28745aa97af0a3cd4fccc56067a6494947e12e40f1990",
+        "assets/art-direction-brief.md": "6d5dc4f9f5fcb24300bab9ce7dbd56d5c948ba41da3cca2d3b3d235fee5fb72c",
+        "assets/asset-manifest.json": "6cce05638c11b80eb5c8f776cf187f479a2579f1a1729b0970b1cc8e5fab4c8e",
+        "references/art-direction.md": "19b2ccb827eae0c6c4cd3648ab7febb82e44706bef8515f2e8912de23dec0a5c",
+        "references/provenance.md": "098d3cf915cd66e8ff0ad3a639964167edf2280f9e23efbae3ea6242d5bea3db",
+        "references/raster-pipeline.md": "d7a5714628fd8f4b66d03e060488e353b163b811112b164af218beb2b6450a02",
+        "references/three-d-pipeline.md": "ee6ed7c373e15ffeb8e6b275618482f028279a8146f01b6cfe6a8411cb8a3db4",
+        "scripts/asset_report.py": "99f4b38f9c4fe036f97ab1d4effd7f6931b62d24a90330a5a2f5ae71e7d1a77c",
+        "scripts/build_preview_sheet.py": "002a550a7b5fac6d8815078a72afc249dd828c40d975b2323223fc770118c64b",
+        "scripts/requirements.txt": "bbced595a25debee9232fbb784d35ee4f04967d3dbc528e8c3073d3e9adbe2ca"
+      },
+      "files": {
+        "LICENSE": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c",
+        "NOTICE": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8",
+        "REVIEW.md": "6135bf3e1eae0115bea3f6a49e36c372cae545c236a97e556847e9014187d34d",
+        "SKILL.md": "66a9f9b4072e952c3c470437ab4ffb062223a32636e76efb871b2ed076d574e2",
+        "agents/openai.yaml": "b5ff9e75ab8a845324d28745aa97af0a3cd4fccc56067a6494947e12e40f1990",
+        "assets/art-direction-brief.md": "6d5dc4f9f5fcb24300bab9ce7dbd56d5c948ba41da3cca2d3b3d235fee5fb72c",
+        "assets/asset-manifest.json": "6cce05638c11b80eb5c8f776cf187f479a2579f1a1729b0970b1cc8e5fab4c8e",
+        "references/art-direction.md": "19b2ccb827eae0c6c4cd3648ab7febb82e44706bef8515f2e8912de23dec0a5c",
+        "references/provenance.md": "098d3cf915cd66e8ff0ad3a639964167edf2280f9e23efbae3ea6242d5bea3db",
+        "references/raster-pipeline.md": "d7a5714628fd8f4b66d03e060488e353b163b811112b164af218beb2b6450a02",
+        "references/three-d-pipeline.md": "ee6ed7c373e15ffeb8e6b275618482f028279a8146f01b6cfe6a8411cb8a3db4",
+        "scripts/asset_report.py": "99f4b38f9c4fe036f97ab1d4effd7f6931b62d24a90330a5a2f5ae71e7d1a77c",
+        "scripts/build_preview_sheet.py": "002a550a7b5fac6d8815078a72afc249dd828c40d975b2323223fc770118c64b",
+        "scripts/requirements.txt": "bbced595a25debee9232fbb784d35ee4f04967d3dbc528e8c3073d3e9adbe2ca"
+      },
+      "adaptations": {
+        "SKILL.md": "Add license metadata and Hermes version, workspace, and activation guidance."
+      },
+      "review": "Reviewed full Markdown tree, code examples, upstream notices and capability boundaries.",
+      "install_path": "skills/capabilities/create-game-assets"
+    },
+    "dialogue-systems": {
+      "name": "dialogue-systems",
+      "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+      "commit": "19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+      "path": "skills/disciplines/dialogue-systems",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "author": "awesome-gamedev-agent-skills contributors",
+      "upstream_files": {
+        "SKILL.md": "8d7576b4d702cc3c3db0abc90b2e5375b73e63d72479ffef73b5797237bde30b",
+        "references/ink-and-yarn.md": "c43275e04428ad8edb374f83477046a12d525b1535cc286d3f4c8e8e159c991e",
+        "references/runner.md": "9d70ca1cb7a518170300c06bfb88984230e71ee23ff0b7b225f3355a22cb4fe4"
+      },
+      "files": {
+        "LICENSE": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c",
+        "NOTICE": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8",
+        "REVIEW.md": "ec751259d8e9bea24b5a150ea6967a8134c9768af5c50d3d374e3b6d3ea028c2",
+        "SKILL.md": "31c69a91bb4bc9c583a5ad9c82a11f2f00adbad115b960cd83aa4cda2bf6377f",
+        "references/ink-and-yarn.md": "c43275e04428ad8edb374f83477046a12d525b1535cc286d3f4c8e8e159c991e",
+        "references/runner.md": "9d70ca1cb7a518170300c06bfb88984230e71ee23ff0b7b225f3355a22cb4fe4"
+      },
+      "adaptations": {
+        "SKILL.md": "Add license metadata and Hermes version, workspace, and activation guidance."
+      },
+      "review": "Reviewed full Markdown tree, code examples, upstream notices and capability boundaries.",
+      "install_path": "skills/capabilities/dialogue-systems"
+    },
+    "game-feel": {
+      "name": "game-feel",
+      "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+      "commit": "19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+      "path": "skills/disciplines/game-feel",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "author": "awesome-gamedev-agent-skills contributors",
+      "upstream_files": {
+        "SKILL.md": "48971c7ad1fbb39069cb165f0e45f88c13776585870d69d5de8a04bbe0988e28",
+        "references/feedback-recipes.md": "f8cca962733b0b1f5d1db75fe966f6e13bf11015e39a04a849d6ff5c3e0e835e"
+      },
+      "files": {
+        "LICENSE": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c",
+        "NOTICE": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8",
+        "REVIEW.md": "304b7ecd8952919d211a3a8dd2ddd2c0232a75252d8247c1d8fae441c46b3d3e",
+        "SKILL.md": "a490486c7408f8c01882c6b282f5a5a9adaad82b2bb2596857afba48957a8f7d",
+        "references/feedback-recipes.md": "f8cca962733b0b1f5d1db75fe966f6e13bf11015e39a04a849d6ff5c3e0e835e"
+      },
+      "adaptations": {
+        "SKILL.md": "Add license metadata and Hermes version, workspace, and activation guidance."
+      },
+      "review": "Reviewed full Markdown tree, code examples, upstream notices and capability boundaries.",
+      "install_path": "skills/capabilities/game-feel"
+    },
+    "game-ui-ux": {
+      "name": "game-ui-ux",
+      "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+      "commit": "19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+      "path": "skills/disciplines/game-ui-ux",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "author": "awesome-gamedev-agent-skills contributors",
+      "upstream_files": {
+        "SKILL.md": "54816447c4d07f9ab65782ebb7138dd0927c9cd84a3647e8806f2a86a3a094ff",
+        "references/layout-and-flow.md": "961fc8c8e45a1ee5120e1deef9f6aef932ae3949e6f1ce26548b9d7616775d73"
+      },
+      "files": {
+        "LICENSE": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c",
+        "NOTICE": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8",
+        "REVIEW.md": "64660c13909e091a9935c5a34f6d086f1b8c1d8f6a3cd318babd9a76a2504097",
+        "SKILL.md": "f73e3f42d3895a9efc0ff0c8d214d51b5e6031dfd69585cc5dd55d11ba792d5c",
+        "references/layout-and-flow.md": "961fc8c8e45a1ee5120e1deef9f6aef932ae3949e6f1ce26548b9d7616775d73"
+      },
+      "adaptations": {
+        "SKILL.md": "Add license metadata and Hermes version, workspace, and activation guidance."
+      },
+      "review": "Reviewed full Markdown tree, code examples, upstream notices and capability boundaries.",
+      "install_path": "skills/capabilities/game-ui-ux"
+    },
+    "godot-2d-movement": {
+      "name": "godot-2d-movement",
+      "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+      "commit": "19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+      "path": "skills/godot/godot-2d-movement",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "author": "awesome-gamedev-agent-skills contributors",
+      "upstream_files": {
+        "SKILL.md": "ea396576540acb85f0ca2050a96cfa6399a03668971bb320ef612e52a32c8f0a",
+        "references/controller-recipes.md": "bcf89d3e8a820d75a78ed32eaa8eaf20c01ea1a8154791f58a8e3546d6fb0fba"
+      },
+      "files": {
+        "LICENSE": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c",
+        "NOTICE": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8",
+        "REVIEW.md": "b58e68215097dbb990216e4e245e12d08cf81e36d20b5d56a7e72103691e849d",
+        "SKILL.md": "d72c686a30a7f42606118f4cc0ac67d70c90adb899d7c974898800cf98f6c770",
+        "references/controller-recipes.md": "bcf89d3e8a820d75a78ed32eaa8eaf20c01ea1a8154791f58a8e3546d6fb0fba"
+      },
+      "adaptations": {
+        "SKILL.md": "Add license metadata and Hermes version, workspace, and activation guidance."
+      },
+      "review": "Reviewed full Markdown tree, code examples, upstream notices and capability boundaries.",
+      "install_path": "skills/capabilities/godot-2d-movement"
+    },
+    "godot-3d-essentials": {
+      "name": "godot-3d-essentials",
+      "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+      "commit": "19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+      "path": "skills/godot/godot-3d-essentials",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "author": "awesome-gamedev-agent-skills contributors",
+      "upstream_files": {
+        "SKILL.md": "6164f02300775b7db62a79ca9f65f8dc2232efa64268fb330621cf898bbec73d",
+        "references/scene-and-environment.md": "94d016b194b9d2a5d5ffa3b9cef531b639b15413740f0132ba9f4cc0cba03c34"
+      },
+      "files": {
+        "LICENSE": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c",
+        "NOTICE": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8",
+        "REVIEW.md": "9f60a78b53bd39d0babad157f6aac6693ccd49b5aa71e8a5513aca891747e20f",
+        "SKILL.md": "44d0beb73dd5f9f0dca799ecc2d5a4e18d8966cdf289183b72aef234bc3fde81",
+        "references/scene-and-environment.md": "94d016b194b9d2a5d5ffa3b9cef531b639b15413740f0132ba9f4cc0cba03c34"
+      },
+      "adaptations": {
+        "SKILL.md": "Add license metadata and Hermes version, workspace, and activation guidance."
+      },
+      "review": "Reviewed full Markdown tree, code examples, upstream notices and capability boundaries.",
+      "install_path": "skills/capabilities/godot-3d-essentials"
+    },
+    "godot-audio": {
+      "name": "godot-audio",
+      "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+      "commit": "19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+      "path": "skills/godot/godot-audio",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "author": "awesome-gamedev-agent-skills contributors",
+      "upstream_files": {
+        "SKILL.md": "9ed39d72403eef39e2cbedb1015262ee8413f4f71c91734ba25f82eece839b5b",
+        "references/buses-and-effects.md": "f84f5c91fc78631670315b4c63643603841ad1ca1f211a7891c8bc408f8c3e80"
+      },
+      "files": {
+        "LICENSE": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c",
+        "NOTICE": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8",
+        "REVIEW.md": "5b49a8bec2db6c98b1d7b37bfd98a3a355b15ecdf4de47ccce82ffcf81e3ae4f",
+        "SKILL.md": "f665758390e7911da542ff97b8d7d78b6da214b0eff5fd279e832001353c549d",
+        "references/buses-and-effects.md": "f84f5c91fc78631670315b4c63643603841ad1ca1f211a7891c8bc408f8c3e80"
+      },
+      "adaptations": {
+        "SKILL.md": "Add license metadata and Hermes version, workspace, and activation guidance."
+      },
+      "review": "Reviewed full Markdown tree, code examples, upstream notices and capability boundaries.",
+      "install_path": "skills/capabilities/godot-audio"
+    },
+    "godot-export": {
+      "name": "godot-export",
+      "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+      "commit": "19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+      "path": "skills/godot/godot-export",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "author": "awesome-gamedev-agent-skills contributors",
+      "upstream_files": {
+        "SKILL.md": "473552185df50d5ab4a2ef874f47e08ffd7f6f552e191a7a5922c288b29800a6",
+        "references/presets-and-cli.md": "ab2388a1870a0b813d110066bb54bad9f3787d067d13043d10944baec5b13dc1"
+      },
+      "files": {
+        "LICENSE": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c",
+        "NOTICE": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8",
+        "REVIEW.md": "96ea46faf76f4be8c5ea6876b9ddc288e683db532a606732d926286541311bda",
+        "SKILL.md": "8f84da0f9c8ca997cbad83951cce092da49046576bfbdff3f989ed2c1d84beec",
+        "references/presets-and-cli.md": "ab2388a1870a0b813d110066bb54bad9f3787d067d13043d10944baec5b13dc1"
+      },
+      "adaptations": {
+        "SKILL.md": "Add license metadata and Hermes version, workspace, and activation guidance."
+      },
+      "review": "Reviewed full Markdown tree, code examples, upstream notices and capability boundaries.",
+      "install_path": "skills/capabilities/godot-export"
+    },
+    "godot-gdscript-headless-testing": {
+      "name": "godot-gdscript-headless-testing",
+      "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+      "commit": "19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+      "path": "skills/godot/godot-gdscript-headless-testing",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "author": "awesome-gamedev-agent-skills contributors",
+      "upstream_files": {
+        "SKILL.md": "980ecf1815cb179bc92749e419e3d5c87cc998413c57ed87035e34dc45e87034"
+      },
+      "files": {
+        "LICENSE": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c",
+        "NOTICE": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8",
+        "REVIEW.md": "9de9b6430b733b29fc56453822fabb499920cc57397bd041171e495c159375ef",
+        "SKILL.md": "7f788a27429bde683a38b3f2f84407006e1733811041d79fed871c220e4b21fa"
+      },
+      "adaptations": {
+        "SKILL.md": "Add license metadata and Hermes version, workspace, and activation guidance."
+      },
+      "review": "Reviewed full Markdown tree, code examples, upstream notices and capability boundaries.",
+      "install_path": "skills/capabilities/godot-gdscript-headless-testing"
+    },
+    "godot-shaders": {
+      "name": "godot-shaders",
+      "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+      "commit": "19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+      "path": "skills/godot/godot-shaders",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "author": "awesome-gamedev-agent-skills contributors",
+      "upstream_files": {
+        "SKILL.md": "e96ac075c0d85f14af8de2a3f92bc4f0389a9bb9e9ac32bc1519f2aa4679d6be",
+        "references/shading-language.md": "406987a5728ac06e5a93b878d390387545a0f118a014b65a65d0e003bf3a64c9"
+      },
+      "files": {
+        "LICENSE": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c",
+        "NOTICE": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8",
+        "REVIEW.md": "8f899a500bd6fa8c8a4596e4bc879bf92f4c95af27a3c8eb893199e5027771fa",
+        "SKILL.md": "2d7bf7bdac17c27b43776e9d822fe743c4ead4d1a9dd1004f3ffc6b5df3b3daf",
+        "references/shading-language.md": "406987a5728ac06e5a93b878d390387545a0f118a014b65a65d0e003bf3a64c9"
+      },
+      "adaptations": {
+        "SKILL.md": "Add license metadata and Hermes version, workspace, and activation guidance."
+      },
+      "review": "Reviewed full Markdown tree, code examples, upstream notices and capability boundaries.",
+      "install_path": "skills/capabilities/godot-shaders"
+    },
+    "godot-tilemap": {
+      "name": "godot-tilemap",
+      "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+      "commit": "19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+      "path": "skills/godot/godot-tilemap",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "author": "awesome-gamedev-agent-skills contributors",
+      "upstream_files": {
+        "SKILL.md": "c92a7103c764963a4d065a637941bb537f2409e54277d05aa05ea2bf8fc75971",
+        "references/tileset-and-terrains.md": "c2486c7bacdd3f099d981f50b1aa881a7647bb14112b343370f76e1753d12ed8"
+      },
+      "files": {
+        "LICENSE": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c",
+        "NOTICE": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8",
+        "REVIEW.md": "6a5f7d118e2d492d9f98fdc46b0cb08cafa295daaee5f2822f730abf8193271e",
+        "SKILL.md": "33a63e74b7cb483bf0429b3870a8ded5d1c8776c56e35f9b057ef4e012dcebeb",
+        "references/tileset-and-terrains.md": "c2486c7bacdd3f099d981f50b1aa881a7647bb14112b343370f76e1753d12ed8"
+      },
+      "adaptations": {
+        "SKILL.md": "Add license metadata and Hermes version, workspace, and activation guidance."
+      },
+      "review": "Reviewed full Markdown tree, code examples, upstream notices and capability boundaries.",
+      "install_path": "skills/capabilities/godot-tilemap"
+    },
+    "godot-ui-control": {
+      "name": "godot-ui-control",
+      "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+      "commit": "19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+      "path": "skills/godot/godot-ui-control",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "author": "awesome-gamedev-agent-skills contributors",
+      "upstream_files": {
+        "SKILL.md": "0b2cc92d670cc2274f6579748a1703ec6a2bf70dc3d2875985deea1018f05bdc",
+        "references/layout-and-theming.md": "5f54eed206cd7d7f5fecffd2ce1c189739eba5b5e18b2d1773f9ba7202427f66"
+      },
+      "files": {
+        "LICENSE": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c",
+        "NOTICE": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8",
+        "REVIEW.md": "bda27873d92084d7e6d5684a50817d9522538943910a89cef7011cc9abe555f0",
+        "SKILL.md": "16d2be7a15137a7523195ba88ca2f33fa8c8f3dd6f002352b7a5077bea3a3388",
+        "references/layout-and-theming.md": "5f54eed206cd7d7f5fecffd2ce1c189739eba5b5e18b2d1773f9ba7202427f66"
+      },
+      "adaptations": {
+        "SKILL.md": "Add license metadata and Hermes version, workspace, and activation guidance."
+      },
+      "review": "Reviewed full Markdown tree, code examples, upstream notices and capability boundaries.",
+      "install_path": "skills/capabilities/godot-ui-control"
+    },
+    "threejs-game-ui-designer": {
+      "name": "threejs-game-ui-designer",
+      "repository": "https://github.com/majidmanzarpour/threejs-game-skills",
+      "commit": "8286774b22a2566bf894dbc825825c16921866af",
+      "path": "skills/threejs-game-ui-designer",
+      "version": "1.0.0",
+      "license": "MIT",
+      "author": "majidmanzarpour/threejs-game-skills",
+      "upstream_files": {
+        "SKILL.md": "f68b6a0ad4347ed30fb416d3e5d9ee21e63af6c43dc05a3784f3e333f21e4f85",
+        "references/ui-patterns.md": "a5f3d2350e91ef21a610c68a878a9feb42f1e53aa01f78a05655e7bf158f2b0b"
+      },
+      "files": {
+        "LICENSE": "306512561953da83863404efe11ba8845c6a7cf47a8744321c7cbd67f9944304",
+        "REVIEW.md": "2c123b780590c8205bfc0ddb873c2b274de3396816507ec104512b9526f49af7",
+        "SKILL.md": "6876eec4e6b1ce5d488f4aa58fec8ddde01f95e9e6d6b31b69ddfdfd6739ec8b",
+        "references/ui-patterns.md": "a5f3d2350e91ef21a610c68a878a9feb42f1e53aa01f78a05655e7bf158f2b0b"
+      },
+      "adaptations": {
+        "SKILL.md": "Use installed tools and project-pinned APIs. See REVIEW.md for source boundaries."
+      },
+      "review": "Selected Markdown and local references reviewed. No executable scaffold or installer is distributed.",
+      "install_path": "skills/capabilities/threejs-game-ui-designer"
+    },
+    "threejs-gameplay-systems": {
+      "name": "threejs-gameplay-systems",
+      "repository": "https://github.com/majidmanzarpour/threejs-game-skills",
+      "commit": "8286774b22a2566bf894dbc825825c16921866af",
+      "path": "skills/threejs-gameplay-systems",
+      "version": "1.0.0",
+      "license": "MIT",
+      "author": "majidmanzarpour/threejs-game-skills",
+      "upstream_files": {
+        "SKILL.md": "4d3501c0356673ca99d7559e6b8804bdd8ef79175f546bfdc43bd0ebd4ece245",
+        "references/game-feel.md": "d328c7bb64ece26841c3119d5820097aee9d4719c6355fbfe6a7c65e5518c9ef",
+        "references/genre-design.md": "08ee8fe4e7920db1853a49b5f9f8765dac4988ff678cc616fcea46c91b5fe684",
+        "references/physics-engine-selection.md": "8eb53e2f04af048fd25cba42aa908be4062ffe28be0f320e751167be9bce5d79"
+      },
+      "files": {
+        "LICENSE": "306512561953da83863404efe11ba8845c6a7cf47a8744321c7cbd67f9944304",
+        "REVIEW.md": "90924b6d4ee85217ca8967e98771090733bbc9492145d92310eee934b4c7e078",
+        "SKILL.md": "1bb4ba5246b45ef8ce5d4d7409bdf2911e1739d706ff00eb2899b1e49941c4d4",
+        "references/game-feel.md": "014ca55876cb2dffa185591171ce14c72852d2bf9101e95e07346904b5e8c67f",
+        "references/genre-design.md": "08ee8fe4e7920db1853a49b5f9f8765dac4988ff678cc616fcea46c91b5fe684",
+        "references/physics-engine-selection.md": "0ed30e2c1d8a9b79ec3cde0b513757bf70b4def91a32129990404319ebd4257b"
+      },
+      "adaptations": {
+        "SKILL.md": "Use installed tools and project-pinned APIs. See REVIEW.md for source boundaries.",
+        "references/game-feel.md": "Remove scaffold assumptions and require project approval for optional effects or dependencies.",
+        "references/physics-engine-selection.md": "Remove scaffold assumptions and require project approval for optional effects or dependencies."
+      },
+      "review": "Selected Markdown and local references reviewed. No executable scaffold or installer is distributed.",
+      "install_path": "skills/capabilities/threejs-gameplay-systems"
+    },
+    "threejs-geometry": {
+      "name": "threejs-geometry",
+      "repository": "https://github.com/cloudai-x/threejs-skills",
+      "commit": "0e181866f095b5f06d005133876e926515390d95",
+      "path": "skills/threejs-geometry",
+      "version": "1.0.0",
+      "license": "MIT",
+      "author": "cloudai-x/threejs-skills",
+      "upstream_files": {
+        "SKILL.md": "c29c1568cb56e902999b6a50316cd5079c53ee620138148897d269e9716e8da7"
+      },
+      "files": {
+        "LICENSE": "d26f12fa1a0e03fd5aa4d3cbf05262a9f1c684672d0864abac78b3bbb12b268c",
+        "REVIEW.md": "6511fdd4788f17132edc755e4b07bfec7a34dbd94bc9b98eb4fe407764227dfc",
+        "SKILL.md": "0957749c0dbeac2be0c36dc3a752d699f76717fc8f0e1b33151abc2d0398560f"
+      },
+      "adaptations": {
+        "SKILL.md": "Use installed tools and project-pinned APIs. See REVIEW.md for source boundaries."
+      },
+      "review": "Selected Markdown and local references reviewed. No executable scaffold or installer is distributed.",
+      "install_path": "skills/capabilities/threejs-geometry"
+    },
+    "threejs-materials-lighting": {
+      "name": "threejs-materials-lighting",
+      "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+      "commit": "19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+      "path": "skills/web-engines/threejs-materials-lighting",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills/awesome-gamedev-agent-skills",
+      "upstream_files": {
+        "SKILL.md": "51451f53c44b9bb3ee87b8f12fcc0d8c8f5b44d9426686cec4090636d7580784",
+        "references/materials-lights-table.md": "b35eb1e9f194e871f9f79965f947928efa9b5626d41facac1b53fcf539113909"
+      },
+      "files": {
+        "LICENSE": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c",
+        "NOTICE": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8",
+        "REVIEW.md": "0747d6aedc3726c21bd5639f5a291ba3bc8e0678cb000a40d3c109a36508c69a",
+        "SKILL.md": "bb52797bdec9ee7df4b42e5e3f60b2688ab499d70a7d839cd51fd4df2285aeac",
+        "references/materials-lights-table.md": "b35eb1e9f194e871f9f79965f947928efa9b5626d41facac1b53fcf539113909"
+      },
+      "adaptations": {
+        "SKILL.md": "Use installed tools and project-pinned APIs. See REVIEW.md for source boundaries."
+      },
+      "review": "Selected Markdown and local references reviewed. No executable scaffold or installer is distributed.",
+      "install_path": "skills/capabilities/threejs-materials-lighting"
+    },
+    "threejs-performance": {
+      "name": "threejs-performance",
+      "repository": "https://github.com/cloudai-x/threejs-skills",
+      "commit": "0e181866f095b5f06d005133876e926515390d95",
+      "path": "skills/threejs-performance",
+      "version": "1.0.0",
+      "license": "MIT",
+      "author": "cloudai-x/threejs-skills",
+      "upstream_files": {
+        "SKILL.md": "dacbf6a43ed280bdfcda2ce9fcf7a3f0ae54c25ed264e62f6e9a0117d6534285"
+      },
+      "files": {
+        "LICENSE": "d26f12fa1a0e03fd5aa4d3cbf05262a9f1c684672d0864abac78b3bbb12b268c",
+        "REVIEW.md": "565caed78320e35e5381c297eebdff669595cb1e2d774a2cbd39255180894c3f",
+        "SKILL.md": "bf0948efc621e31f0680d7d9cb5caebb8f1bea2c4d1effd275901f29a3e4f0a9"
+      },
+      "adaptations": {
+        "SKILL.md": "Use installed tools and project-pinned APIs. See REVIEW.md for source boundaries."
+      },
+      "review": "Selected Markdown and local references reviewed. No executable scaffold or installer is distributed.",
+      "install_path": "skills/capabilities/threejs-performance"
+    },
+    "threejs-scene-setup": {
+      "name": "threejs-scene-setup",
+      "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+      "commit": "19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+      "path": "skills/web-engines/threejs-scene-setup",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills/awesome-gamedev-agent-skills",
+      "upstream_files": {
+        "SKILL.md": "4f229f27bc84eba0ba9197a775245cf8ddc1ba9959798d6caf9a9f59b4706c17",
+        "references/scene-graph.md": "ab2f19b3f2425d3e6f67ba26faa6e76fd67290fff977b410feef8aaab088c82e"
+      },
+      "files": {
+        "LICENSE": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c",
+        "NOTICE": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8",
+        "REVIEW.md": "e1503b0be8b8c7bc61b6b607625ed348e8ed4e6e9fff6e39c285afa7ada45db5",
+        "SKILL.md": "b16ef5b3849ea5d2dc53df2a499f5d32ba8dc2eeb32fdf666212b09987fb95ec",
+        "references/scene-graph.md": "ab2f19b3f2425d3e6f67ba26faa6e76fd67290fff977b410feef8aaab088c82e"
+      },
+      "adaptations": {
+        "SKILL.md": "Use installed tools and project-pinned APIs. See REVIEW.md for source boundaries."
+      },
+      "review": "Selected Markdown and local references reviewed. No executable scaffold or installer is distributed.",
+      "install_path": "skills/capabilities/threejs-scene-setup"
+    },
+    "openapi-spec-generation": {
+      "name": "openapi-spec-generation",
+      "repository": "https://github.com/wshobson/agents",
+      "commit": "4bde3168b43c0655c4d00ea2726e631719908a6d",
+      "path": "plugins/documentation-generation/skills/openapi-spec-generation",
+      "version": "1.0.0",
+      "license": "MIT",
+      "author": "wshobson/agents",
+      "upstream_files": {
+        "LICENSE": "f89abb55d9f073f38f1703e4518f0613c788c6174be7f13b8dfe48a1c076c746",
+        "SKILL.md": "8071736973f8a99cbe8644e21f638493ac062c77d650d8fabc4a469285485d7e",
+        "references/details.md": "b7c681062118a47126662bc6463b9be9430a45b983ddde71d1bdaf7fd091ad51",
+        "references/code-first-and-tooling.md": "533398d65b933040d13e642414e6b9846adbe7d5c95947223beffdb3ebe1590f"
+      },
+      "files": {
+        "LICENSE": "8ceaab71b527eb5db43810b74afc618ee36556197d2d51c45fd00aac483988c1",
+        "REVIEW.md": "7c8df3a3e334cd63427254eb6b351a91f54ed923b12cb599d30f79b024bdcd75",
+        "SKILL.md": "ad1b130ad5a1cec37eac6345731da067d64c6f18e049928998f0aff5d7b2db25",
+        "references/code-first-and-tooling.md": "0c61e23ec60f3fca9c9e5c7e1fc75c91c1246c5d5beb1206a2ca19d84bc21bf9",
+        "references/details.md": "300550c6ad213c940ad201e06fafbf9c83919abfba42970e943b6ff726216b13"
+      },
+      "adaptations": {
+        "SKILL.md": "Retains the upstream contract and code-first examples. Updates the OpenAPI 3.1 null example and replaces global installs and SDK commands with project-owned validation.",
+        "LICENSE": "Normalized line endings and trailing whitespace. Preserves license text and attribution."
+      },
+      "review": "Source and packaged references reviewed. No executable helpers or installers ship.",
+      "install_path": "skills/capabilities/openapi-spec-generation"
+    },
+    "playwright-cli": {
+      "name": "playwright-cli",
+      "repository": "https://github.com/microsoft/playwright-cli",
+      "commit": "4bc00fb7fa5b4329f2fb53ac4743a066c2c664e8",
+      "path": "skills/playwright-cli",
+      "version": "0.1.23",
+      "license": "Apache-2.0",
+      "author": "microsoft/playwright-cli",
+      "upstream_files": {
+        "LICENSE": "9a7110fc2d2f964038e5dc49128f908f29f47a574c961cba16085914e879cbda",
+        "SKILL.md": "b07a6cbe4e5b638046fe0b9df0e84783cb9899f0aed3db1eef915601c3260a64",
+        "references/playwright-tests.md": "c5b0719fef2cfdff50bd744051b2f9afc119775db4b48e9b2882c1cf3886797c",
+        "references/request-mocking.md": "54e801c9663fc2b6d68ceb058cb1c360724c2499f42acc7852a68e83e5b5f37c",
+        "references/element-attributes.md": "bf19aa4671e0a50a0fefa9c790f39124e803060eefe395042b723c29fcb7faa2"
+      },
+      "files": {
+        "LICENSE": "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b",
+        "REVIEW.md": "8059798b751dc6713432afa6d10e8075b423f51723b95ea11f78d0e9d085785a",
+        "SKILL.md": "1826efe4d6fbb3c550612a3f6e3cc4b8cfa2e276e3aa68881b3601129f675885",
+        "references/element-attributes.md": "bf19aa4671e0a50a0fefa9c790f39124e803060eefe395042b723c29fcb7faa2",
+        "references/playwright-tests.md": "8061dd0a7042994804fe45a4ce7bfdebcf3b68ebcc2e03f3023499a34899a826",
+        "references/request-mocking.md": "8c255a0600eff5405353f8b9f6650dbcaa80f1c94290832bfb41ac296162e4d1"
+      },
+      "adaptations": {
+        "SKILL.md": "Adapted the upstream browser commands for temporary Hermes sessions and project-pinned tests. Install commands, existing-browser attachment, browser storage extraction and publishing guidance are outside the bundled selection.",
+        "LICENSE": "Normalized line endings and trailing whitespace. Preserves license text and attribution."
+      },
+      "review": "Source and packaged references reviewed. No executable helpers or installers ship.",
+      "install_path": "skills/capabilities/playwright-cli"
+    },
+    "supabase-postgres-best-practices": {
+      "name": "supabase-postgres-best-practices",
+      "repository": "https://github.com/supabase/agent-skills",
+      "commit": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+      "path": "skills/supabase-postgres-best-practices",
+      "version": "1.1.1",
+      "license": "MIT",
+      "author": "supabase/agent-skills",
+      "upstream_files": {
+        "LICENSE": "b65e575eb4f04a13c187d64e958321298e2ab84d67aa8428819f362056ba292c",
+        "SKILL.md": "ad65e776f45e761bafc609d3f506c77c1032225aa65e0c4c02f241b8071e5855",
+        "references/schema-constraints.md": "90e8efda3e9e81095e642911ad4aae2809d160f29414338fa997253238f510f8",
+        "references/schema-data-types.md": "e01b58c14c7f3f65d8ead580b9a4fcf70b83baaab0f9a5f83c569c9fd113e8c8",
+        "references/schema-foreign-key-indexes.md": "7587713d12a65a212365459b3d39e4717d8a79e4073b10bd62f1054d8192c0dd",
+        "references/lock-short-transactions.md": "5aa7f61095916986d39644b446cdbcd2bacca7ef698a3bb50b3f82dd60207602",
+        "references/lock-deadlock-prevention.md": "09aee46f51d7178c8e55fe056cd5a94a64ba2c122fe418e6900cd99f297b2347",
+        "references/data-upsert.md": "2612af83b20a2701dde30ef1f8d7efd26b7e9eef84717226b8f038a2d2150ff7",
+        "references/data-pagination.md": "73c9fa10a3d439bedea0e11b640bd25bf30dd50f0d9006cf85baf7c3151543fa",
+        "references/query-composite-indexes.md": "73e42424e671f0266e74fdb220db3196790f69fb43e2b19c7b9483eb4971b554",
+        "references/monitor-explain-analyze.md": "4cb67ffbf8e57f2e5b380b0beb4242528b513723ce314a2c2ffcf083bd4203d7"
+      },
+      "files": {
+        "LICENSE": "b65e575eb4f04a13c187d64e958321298e2ab84d67aa8428819f362056ba292c",
+        "REVIEW.md": "b3554f864b5f0c4cb712a5c13f8fc9a1501b4f4cc38fd54d5dc75ef1b1157577",
+        "SKILL.md": "be619782552e7e1b3ae4ab629831116b3b61449f5e7782b7f1e74c31112ec584",
+        "references/data-pagination.md": "fc3d0596831e975f1d26a3d477ba16d5eabd176246b123ae8c8d464138184479",
+        "references/data-upsert.md": "2612af83b20a2701dde30ef1f8d7efd26b7e9eef84717226b8f038a2d2150ff7",
+        "references/lock-deadlock-prevention.md": "48153105b1f2feb4f562d7b20555c6130332ffd25fbf87cbb0ff545e28b89632",
+        "references/lock-short-transactions.md": "b01b5cf1c1593c702382f9a29afb9c1383fc4396ba0991749d69259e708441c2",
+        "references/monitor-explain-analyze.md": "a5e65c84c5f0b51402ff00d3279c1cb229263bfc49f6be0fb3f9428028e1f56c",
+        "references/query-composite-indexes.md": "3289050529e1fe8cd7a4c8037968528a676b74d623529899688b121809e5b7cf",
+        "references/schema-constraints.md": "b0a13868a124f282e70840f6e391ee03549ae77a9b1d95e95838ea254d8f58b2",
+        "references/schema-data-types.md": "e01b58c14c7f3f65d8ead580b9a4fcf70b83baaab0f9a5f83c569c9fd113e8c8",
+        "references/schema-foreign-key-indexes.md": "1d79459d584d55b27c24be2f06eccaef80dfbe75368a9013f8653b86c9ed4a23"
+      },
+      "adaptations": {
+        "SKILL.md": "Selected schema, transaction and query references for feature work. Scoped SQL to test databases and qualified example claims about locks, index selection and pagination. Hosted setup and example login roles are outside this distribution."
+      },
+      "review": "Source and packaged references reviewed. No executable helpers or installers ship.",
+      "install_path": "skills/capabilities/supabase-postgres-best-practices"
     }
   }
 }
