@@ -30,7 +30,7 @@ Current values are in a `[Skill config]` block. For a key that is in none, run `
 
 - `delivery.code_host`: how you find open requests that touch migration paths. github: `gh pr list --json number,files`; gitlab: `glab mr list`, then `glab mr diff <id>`; any other host: its CLI or web UI, saying what was checked by hand.
 - `delivery.repo_layout`: `monorepo`: each service may own a migration directory and a version table; check the one the request touches and any that share its database. `multi-repo`: check every repository that migrates the same database.
-- `delivery.default_branch`: the tip is read at `origin/<default>`; detect with `git symbolic-ref --short refs/remotes/origin/HEAD`.
+- `delivery.default_branch`: the tip is read at `origin/<default>`; detect with `git symbolic-ref --short refs/remotes/origin/HEAD | cut -d/ -f2-`.
 
 ## Procedure
 1. Start once the migration is written: `schema-migration` owns its design (staging, locks, compatibility, recovery path).

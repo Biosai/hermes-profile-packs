@@ -29,7 +29,7 @@ Current values are in a `[Skill config]` block. For a key that is in none, run `
 
 - `delivery.code_host`: how CI is read for one exact commit; commands and blind spots per host, and the report format, in [references/reading-ci.md](references/reading-ci.md). Detect from `git remote get-url origin`.
 - `delivery.repo_layout`: `monorepo`: required checks and the impacted tests cover every affected package and its dependents. `multi-repo`: an item with several requests is ready only when all are.
-- `delivery.default_branch`: `<default>`; detect with `git symbolic-ref --short refs/remotes/origin/HEAD`.
+- `delivery.default_branch`: `<default>`; detect with `git symbolic-ref --short refs/remotes/origin/HEAD | cut -d/ -f2-`.
 - `delivery.merge_policy`: who receives READY. `owner`: the owner, asked for an explicit go. `reviewer`: the approving reviewer, who merges. `auto-when-green`: auto-merge is turned on only after every line holds.
 
 ## Procedure

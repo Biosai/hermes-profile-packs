@@ -27,7 +27,7 @@ If one is missing, stop before step 1: say which, what it blocks, and the smalle
 ## Configuration
 Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults.
 
-- `delivery.default_branch`: code is read at `origin/<default>`; detect with `git symbolic-ref --short refs/remotes/origin/HEAD`.
+- `delivery.default_branch`: code is read at `origin/<default>`; detect with `git symbolic-ref --short refs/remotes/origin/HEAD | cut -d/ -f2-`.
 - `delivery.repos`: every repository that calls the vendor or receives its calls; search all of them.
 - `delivery.issue_tracker`: where findings and vendor-change drafts go. `file`: appended to `delivery.issue_file`. `none`: they stay in your report.
 

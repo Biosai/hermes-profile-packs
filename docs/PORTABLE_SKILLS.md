@@ -39,7 +39,7 @@ The rest of the section says how each value changes the procedure, and what the 
 | `delivery.code_host` | github, gitlab, bitbucket, other, detect | detect | Where code and reviews live. Decides the CLI (`gh`, `glab`, …) and the words (pull request vs merge request). Detect from `git remote get-url origin`. |
 | `delivery.repo_layout` | single, monorepo, multi-repo, detect | detect | How the code is split across repositories. Monorepo: scope every change, test run and CI filter to the affected packages. Multi-repo: a change may span repos; link them. |
 | `delivery.repos` | paths or URLs, comma-separated | (empty: current directory) | The working copies this profile may read or change. |
-| `delivery.default_branch` | a branch name, detect | detect | The repository's default branch. Detect with `git symbolic-ref --short refs/remotes/origin/HEAD`; never assume `main`. |
+| `delivery.default_branch` | a branch name, detect | detect | The repository's default branch. Detect: what follows `origin/` in the output of `git symbolic-ref --short refs/remotes/origin/HEAD`; never assume `main`. |
 | `delivery.issue_tracker` | github, gitlab, jira, linear, file, none, detect | detect | Where findings and work items go. `file`: a Markdown file named in `delivery.issue_file`. `none`: findings go in the report, never into a tracker. |
 | `delivery.issue_file` | a path | (empty) | The Markdown file that holds work items. Used only when `delivery.issue_tracker` is `file`. |
 | `delivery.board` | hermes-kanban, tracker, none | none | Where the team claims work. `hermes-kanban`: the card assigned to a profile is its claim; never a second, parked card. `tracker`: the assignment or a dated comment on the work item. `none`: skip board steps and say so. |

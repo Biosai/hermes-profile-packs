@@ -27,7 +27,7 @@ If one is missing, stop before step 1: say which, what it blocks, and the smalle
 Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults.
 
 - `delivery.issue_tracker`: where the item lives and where answers are recorded. `file`: its entry in `delivery.issue_file`. `none`: the request in the conversation; answers go in your report, then in the pull or merge request description. `detect`: the link you were given tells you; say what you used.
-- `delivery.default_branch`: the ref you read code at; detect with `git symbolic-ref --short refs/remotes/origin/HEAD`.
+- `delivery.default_branch`: the ref you read code at; detect with `git symbolic-ref --short refs/remotes/origin/HEAD | cut -d/ -f2-`.
 - `owner.channel`: where questions go when the work item names nobody who decides them.
 
 ## Procedure

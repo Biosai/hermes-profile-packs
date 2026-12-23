@@ -30,7 +30,7 @@ If one is missing, stop before step 1: say which, what it blocks, and the smalle
 Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults.
 
 - `delivery.repo_layout`, `delivery.repos`: `multi-repo`: a control's doors may sit in several repositories; search all of `delivery.repos` and cite `repo:path:line @ <commit>`. `monorepo`: list the doors per package.
-- `delivery.default_branch`: evidence is read at `origin/<default>`; detect with `git symbolic-ref --short refs/remotes/origin/HEAD`.
+- `delivery.default_branch`: evidence is read at `origin/<default>`; detect with `git symbolic-ref --short refs/remotes/origin/HEAD | cut -d/ -f2-`.
 - `delivery.issue_tracker`: where gap drafts go. `file`: appended to `delivery.issue_file`. `none`: they stay in your report.
 
 ## Procedure
