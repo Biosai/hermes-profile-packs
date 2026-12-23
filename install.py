@@ -57,7 +57,7 @@ def short_pack_name(name:str)->str:
 def register_pack(record:dict)->str:
     """Make a packs.json entry known to the selector and return its short key.
     The three original packs keep their built-in labels and hints; any other pack
-    brings its own optional display_name and hints from packs.json."""
+    brings its own optional display_name and hints."""
     name=str(record["name"]); key=name[len("hermes-"):] if name.startswith("hermes-") else name
     PACK_ALIASES.setdefault(key,key); PACK_ALIASES.setdefault(name,key)
     PACK_DISPLAY.setdefault(key,str(record.get("display_name") or name.replace("-"," ").title()))
@@ -66,11 +66,11 @@ def register_pack(record:dict)->str:
 
 def register_registry(pack_file:Path=PACK_FILE)->None:
     try: records=json.loads(pack_file.read_text(encoding="utf-8")).get("packs",[])
-    except (OSError,json.JSONDecodeError): return
+    except (OSError,json.JSONDecodeError): return  # load_catalog reports a missing or broken registry
     for record in records:
         if record.get("name"): register_pack(record)
 
-register_registry()  # recipes.py and tests score recipes without loading the catalog first
+register_registry()  # recipes.py and the pack-first commands name packs before any catalog is loaded
 
 def _yaml_scalar(path:Path,key:str)->str:
     if not path.is_file(): return ""
@@ -357,7 +357,6 @@ def run_wizard(packs,profiles,recipes,*,force):
     return install_selected(selected,packs,force=force,json_mode=False)[0]
 def legacy_delegate(argv):
     if not argv or argv[0].startswith("-"): return None
-    register_registry()
     try: key=normalize_pack(argv[0])
     except CLIError: return None
     reg=json.loads(PACK_FILE.read_text(encoding="utf-8")); rec=next((i for i in reg.get("packs",[]) if short_pack_name(i["name"])==key),None)

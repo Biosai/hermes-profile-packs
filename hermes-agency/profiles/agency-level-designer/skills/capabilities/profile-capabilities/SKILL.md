@@ -12,10 +12,20 @@ You are the **Level Designer** in Hermes Agency. Designs playable spaces, encoun
 
 ## Role-specific selection
 
-Retain specialist workflows; supplemental skills add a distinct evidence, artifact or integration capability without replacing role-owned jobs.
+Retain specialist workflows; supplemental skills add a distinct evidence, artifact or integration capability without replacing role-owned jobs. Game production additions are scoped to this role and available on demand.
 
 - `creative-ideation`: Structured ideation methods complement craft-specific procedures without introducing external services.
 - `reference-to-game`: Translate visual and motion references into playable spatial flow, documenting inferred layout.
+- `godot-tilemap`: Paint and validate TileMapLayer terrain, collision and navigation.
+- `threejs-scene-setup`: Set up and diagnose a scene, camera, responsive renderer and frame loop.
+- `threejs-geometry`: Build code-authored primitives, custom geometry and repeated props with instancing.
+- `threejs-gameplay-systems`: Build and test a playable loop with code-owned input, camera, collisions, state and encounters.
+
+## Local tools
+
+`godot-cli`. The catalog lists prerequisites, usage and upstream documentation. Use only tools already available in the authorized workspace.
+
+For the local Godot MCP, read `references/godot-setup.md` and its matching catalog entry. Use a disposable project checkout for interactive testing.
 
 ## Procedure
 

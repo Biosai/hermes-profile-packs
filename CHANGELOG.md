@@ -4,6 +4,18 @@ All notable changes to Hermes Profile Packs will be documented here.
 
 ## Unreleased
 
+### Game development capabilities
+
+- Recovered PR #39 onto `main`: equipped `agency-fullstack-engineer` with `openapi-spec-generation`, `playwright-cli`, `supabase-postgres-best-practices`, reused `accessibility` and `rest-graphql-debug`, local CLI references, and disabled Context7/Sentry MCP opt-ins. Excluded superseded commit `c543c36` (superseded by PR #49).
+
+- Recovered PR #38 onto `main`: added six reviewed Three.js skills across ten Agency profiles for code-authored browser games (scene setup, procedural geometry, lighting, performance, gameplay systems, and UI).
+
+- Recovered PR #37 onto `main`: added 12 reviewed game-production skills and local tool workflows to 17 Agency profiles, plus disabled, role-specific Godot MCP templates with a pinned source build and patch removing generic runtime evaluation. See `docs/AGENCY_GAME_DEVELOPMENT.md`.
+
+### Pack registry
+
+- `install.py` and `scripts/update_readme_counts.py` read the packs from `packs.json` instead of a fixed list of three. A pack may carry its own `display_name` and recommendation `hints` there. Nothing changes for Agency, Council and Academy.
+
 ### Reference-guided game development
 
 - Bundled the complete MIT-licensed `reference-to-game` toolkit and attribution in six specialist Agency profiles (Game Designer, Godot Engineer, Fullstack Engineer, Level Designer, Technical Artist, Art Director). Kept it on demand with no new automatic provider, paid-generation, or profile permission grants; retained the existing distribution identities and used the reviewed on-demand capability materializer.
@@ -45,6 +57,7 @@ All notable changes to Hermes Profile Packs will be documented here.
 - The root installer and README count generator read packs from `packs.json` instead of a fixed list of three; a pack may declare its own `display_name` and recommendation `hints` there.
 - Merged upstream through #47 (Pixel Artist, native personalities, personality migration, reviewed profile sync). The nine profiles this fork adds (`agency-onchain-engineer` and the eight `property-*`) have curated personalities in the upstream template; Hermes Property moves to 0.2.0 as its profiles now ship a `config.yaml`. `scripts/check_skill_shape.py` lists upstream skills added after `capabilities/baseline.json` was frozen (`UPSTREAM_AFTER_BASELINE`), so only this fork's skills are held to its shape.
 - Merged upstream through #49 (profile evaluation workbench, AI & Agent Instructor, `reference-to-game`, simpler Agency delivery policies). `agency-onchain-engineer` follows the new Agency SOUL: no Collaboration section, the shorter working standard and definition of done, and one added line saying that an authorization to deploy directly covers testnets only. Hermes Property keeps its six-section SOUL. The evaluation runner reads its packs from `packs.json`, so `property-*` profiles can be evaluated too. `UPSTREAM_AFTER_BASELINE` gains the six AI & Agent Instructor skills. README counts regenerated: 176 profiles, 177 with Wear.
+- Merged upstream through #55 (pack registry, game-development and Three.js skills, full-stack tooling, skill security check). `install.py` now differs from upstream only by the `workflows` a recipe reports.
 
 ### Profile quality
 
