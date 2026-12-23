@@ -30,6 +30,8 @@ Use when a demo is needed.
 | nothing | - | - |
 
 ## Configuration
+LOOKUP
+
 - `delivery.code_host` decides the CLI.
 
 ## Procedure
@@ -40,7 +42,7 @@ Use when a demo is needed.
 
 ## Quality gate
 Done when it is done.
-"""
+""".replace("LOOKUP", shape.LOOKUP)
 
 WORKFLOW = """---
 name: flow
@@ -102,6 +104,8 @@ class ShapeTests(unittest.TestCase):
             "long description": SKILL.replace('"Do a demo thing"', '"' + "x" * 61 + '"'),
             "unknown setting": SKILL.replace("delivery.code_host", "delivery.nope"),
             "setting never explained": SKILL.replace("- `delivery.code_host` decides the CLI.", "- It depends."),
+            "values never located": SKILL.replace(shape.LOOKUP + "\n\n", ""),
+            "values located differently": SKILL.replace("say that you are using the defaults", "use the defaults"),
             "too long": SKILL.replace("1. Do it.", "1. " + "word " * 700),
             "broken reference": SKILL.replace("1. Do it.", "1. Do it as in [the list](references/list.md)."),
             "an incident story": SKILL.replace("- Prefer the simple way.", "- A stale copy once produced a wrong answer."),
@@ -112,6 +116,16 @@ class ShapeTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             broken = WORKFLOW.replace("## Done when\n- It is done.\n", "")
             self.assertTrue(self.problems(self.repo(tmp, workflow=broken)))
+
+    def test_the_standard_sentence_may_wrap_and_costs_no_words(self):
+        wrapped = SKILL.replace(shape.LOOKUP, shape.LOOKUP.replace(". ", ".\n"))
+        full = SKILL.split("---\n", 2)[2]
+        room = shape.MAX_WORDS["skill"] - shape.own_words(full)
+        for label, text, ok in (("wrapped", wrapped, True),
+                                ("at the limit", SKILL.replace("1. Do it.", "1. Do it." + " word" * room), True),
+                                ("one over", SKILL.replace("1. Do it.", "1. Do it." + " word" * (room + 1)), False)):
+            with self.subTest(label), tempfile.TemporaryDirectory() as tmp:
+                self.assertEqual(ok, not self.problems(self.repo(tmp, skill=text)))
 
     def test_a_simple_skill_needs_no_portability_sections(self):
         simple = ("---\nname: demo\ndescription: \"Do a demo thing\"\n---\n# Demo\n\nUse when a demo is needed.\n\n"

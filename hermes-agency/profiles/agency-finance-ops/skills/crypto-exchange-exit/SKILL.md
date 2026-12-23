@@ -28,6 +28,8 @@ Use when the owner must move funds off a crypto exchange (restriction, delisting
 If one is missing, stop before step 1 and say which, what it blocks, and the smallest access that would unblock it. Without the exchange's own notice, any restriction found in the press is second-hand: say so.
 
 ## Configuration
+Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults.
+
 - `wallets.registry`: the receiving wallet must have a row with the same owner as the exchange account's money; a new one is added as `wallet-registry` says.
 - `books.location`: where the inventory and each transfer are booked, as `double-entry-books` says.
 - `owner.action_tracker`: where each owner step of the plan is recorded with a check that proves it done. `conversation`: listed in the reply.

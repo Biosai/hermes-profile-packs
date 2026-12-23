@@ -30,6 +30,11 @@ found" when the lookup failed.
 
 ## Configuration
 
+Current values are in a `[Skill config]` block. For a key that is in none, run
+`hermes config get skills.config --json` (its "not a recognized config key"
+notice is harmless); if it is missing there too, its default applies. If you
+cannot run that, say that you are using the defaults.
+
 - `property.question_register`: requests have their own section in it.
   `memory` (default) → this profile's persistent memory; a path → that file.
 - `owner.channel`: where a periodic summary goes, if the investor asked for

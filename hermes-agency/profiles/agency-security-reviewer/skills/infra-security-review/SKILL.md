@@ -24,6 +24,8 @@ Use when an infrastructure change written by someone else touches identity and a
 If one is missing, stop before step 1: say which, what it blocks, and the smallest access that unblocks it (read-only first). Never estimate data you could not read, and never report "nothing found" when the lookup failed. A policy you could not read is "not reviewed", never "pass".
 
 ## Configuration
+Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults.
+
 - `delivery.iac_tool`: where permissions and rules are declared, and how plan output can expose sensitive attributes (for example values printed by `terraform plan`). Detect from repository files.
 - `delivery.code_host`: which CI controls to check. github: workflow files, action pinning, triggers reachable from forks. gitlab: the pipeline file, protected variables and branches. Any other host: the equivalent controls. Detect from `git remote get-url origin`.
 - `delivery.apply_policy`: `human`: no pipeline may apply without a person dispatching it. `pipeline-after-approval`: the apply job runs only after a recorded approval on the default branch; check that the approval cannot be skipped.

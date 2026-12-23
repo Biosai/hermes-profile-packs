@@ -29,6 +29,8 @@ The owner asks how to make the product more useful or more used, proposes a feat
 If one is missing, stop before step 1 and say which, what it blocks, and the smallest access that would unblock it (read-only first). Never report "nothing exists" when the code could not be read.
 
 ## Configuration
+Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults.
+
 - `project.brief`: where the product's principles, customer and notes live, and where the direction note is written. Unset: ask.
 - `delivery.issue_tracker` and `delivery.issue_file`: where step 7 files items. `none`: the items stay in the reply and the note. `detect`: from `git remote get-url origin`, saying so.
 - `owner.channel`: where the one decision is asked.

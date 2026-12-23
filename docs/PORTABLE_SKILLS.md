@@ -6,7 +6,7 @@ This convention applies to every skill added by this fork: the Agency and Counci
 
 ## 1. Settings, not assumptions
 
-Anything that differs between setups is a **setting** declared in the skill's frontmatter under `metadata.hermes.config`. Hermes stores the value in the profile's `config.yaml` under `skills.config.<key>` and shows the resolved values to the agent as a `[Skill config: …]` block every time the skill is loaded; an unset key shows its declared default. Set a value with `hermes config set skills.config.<key> <value>` (for one profile: `hermes -p <profile> config set …`), and let `hermes config migrate` prompt for every declared key that is still unset. (`hermes skills config` is a different command: it only enables or disables skills.)
+Anything that differs between setups is a **setting** declared in the skill's frontmatter under `metadata.hermes.config`. Hermes stores the value in the profile's `config.yaml` under `skills.config.<key>` where an unset key has its declared default. Set a value with `hermes config set skills.config.<key> <value>` (for one profile: `hermes -p <profile> config set …`), and let `hermes config migrate` prompt for every declared key that is still unset. (`hermes skills config` is a different command: it only enables or disables skills.)
 
 Keys are shared: two skills that declare `delivery.issue_tracker` read the same value. Use the registry below rather than inventing a near-duplicate key.
 
@@ -26,7 +26,11 @@ metadata:
 ---
 ```
 
-In the body, a `## Configuration` section says how each value changes the procedure, and what the skill does when a value is `detect` or unset: detect it (say how), state what was detected, and suggest the `hermes config set skills.config.<key> <value>` line that makes it permanent. Never silently fall back to one team's habit.
+**Hermes does not always show the values.** It adds a `[Skill config]` block when a skill is started as a command, preloaded or run from cron, but not when the agent opens the skill itself. The agent then sees only the declared defaults, and would ignore a value you set. So `## Configuration` always opens with this sentence, word for word (`scripts/skill_settings.py` holds it, and it does not count towards the word limit):
+
+> Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults.
+
+The rest of the section says how each value changes the procedure, and what the skill does when a value is `detect` or unset: detect it (say how), state what was detected, and suggest the `hermes config set skills.config.<key> <value>` line that makes it permanent. Never silently fall back to one team's habit.
 
 ### Key registry
 
@@ -35,7 +39,7 @@ In the body, a `## Configuration` section says how each value changes the proced
 | `delivery.code_host` | github, gitlab, bitbucket, other, detect | detect | Where code and reviews live. Decides the CLI (`gh`, `glab`, …) and the words (pull request vs merge request). Detect from `git remote get-url origin`. |
 | `delivery.repo_layout` | single, monorepo, multi-repo, detect | detect | How the code is split across repositories. Monorepo: scope every change, test run and CI filter to the affected packages. Multi-repo: a change may span repos; link them. |
 | `delivery.repos` | paths or URLs, comma-separated | (empty: current directory) | The working copies this profile may read or change. |
-| `delivery.default_branch` | a branch name, detect | detect | The repository's default branch. Detect with `git symbolic-ref --short refs/remotes/origin/HEAD`; never assume `main`. |
+| `delivery.default_branch` | a branch name, detect | detect | The repository's default branch. Detect: what follows `origin/` in the output of `git symbolic-ref --short refs/remotes/origin/HEAD`; never assume `main`. |
 | `delivery.issue_tracker` | github, gitlab, jira, linear, file, none, detect | detect | Where findings and work items go. `file`: a Markdown file named in `delivery.issue_file`. `none`: findings go in the report, never into a tracker. |
 | `delivery.issue_file` | a path | (empty) | The Markdown file that holds work items. Used only when `delivery.issue_tracker` is `file`. |
 | `delivery.board` | hermes-kanban, tracker, none | none | Where the team claims work. `hermes-kanban`: the card assigned to a profile is its claim; never a second, parked card. `tracker`: the assignment or a dated comment on the work item. `none`: skip board steps and say so. |
@@ -113,7 +117,7 @@ An added skill looks like the upstream skills beside it, with the portability se
 Use when <one sentence>.
 
 ## Prerequisites      only when it needs access or tools: what, why, how to check; then the stop rule
-## Configuration      only when it reads settings: how each value changes the procedure
+## Configuration      only when it reads settings: the standard sentence, then how each value changes the procedure
 ## Procedure          numbered steps
 ## Decision rules     the rules that settle the hard cases
 ## Quality gate       when the work is done and what the deliverable contains

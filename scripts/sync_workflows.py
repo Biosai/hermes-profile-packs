@@ -33,6 +33,8 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from skill_settings import LOOKUP  # noqa: E402
 ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 MAX_DESCRIPTION = 60
 STEP_KEYS = {"id", "profile", "human", "skills", "extra_skills", "does", "output", "needs",
@@ -476,8 +478,7 @@ def render_skill(wf: dict, registry: dict, coordinators: dict[str, str],
         ]
     lines += [
         "",
-        "Current values appear in the `[Skill config]` block when this skill loads; an unset key shows its "
-        "declared default. Persist a value with `hermes config set skills.config.<key> <value>` (per "
+        f"{LOOKUP} Persist a value with `hermes config set skills.config.<key> <value>` (per "
         "profile: `hermes -p <profile> config set …`); `hermes config migrate` prompts for keys still unset.",
         "",
         "## Run it",

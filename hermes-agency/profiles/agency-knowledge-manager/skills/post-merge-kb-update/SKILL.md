@@ -27,6 +27,8 @@ Use when code has merged and the knowledge base, glossary or shared skills must 
 If one is missing, stop before step 1 and say which, what it blocks, and the smallest access that would unblock it (read-only first). Never replace code you could not read with a description of it, and never report "nothing to update" when the lookup failed.
 
 ## Configuration
+Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults.
+
 - `delivery.code_host`: how the merged diff is read (github: `gh pr diff <n>`; gitlab: `glab mr diff <n>`; another host: its own CLI or web UI, saying what was done by hand).
 - `delivery.repo_layout` and `delivery.repos`: where the knowledge lives. `monorepo`: docs and skills may be folders of the code repository, and one change carries them. `multi-repo`: one change per knowledge repository in `delivery.repos`, each linking the merged code change.
 - `delivery.default_branch`: claims are checked there, freshly fetched.

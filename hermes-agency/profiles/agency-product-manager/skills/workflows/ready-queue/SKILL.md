@@ -29,6 +29,8 @@ The Ready list drops below the floor the team agreed, a planning cycle starts, o
 If one is missing, stop before step 1 and say which, what it blocks, and the smallest access that would unblock it (read-only first). Never report "nothing found" when the lookup failed. With `delivery.issue_tracker` set to `none` there is no backlog to groom: say so and stop.
 
 ## Configuration
+Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults.
+
 - `delivery.issue_tracker` and `delivery.issue_file`: where Backlog and Ready live. A tracker: a status, column or label. `file`: two sections of the file, Ready ordered top first. `detect`: infer from where items live, and say so.
 - `delivery.board`: how a review is requested. `hermes-kanban`: one card per review, assigned to the reviewing profile. `tracker`: a review sub-task or an assignment on the item. `none`: ask each reviewer as `delivery.handoff` says, and record the verdict on the item.
 - `owner.channel`: where questions are asked.

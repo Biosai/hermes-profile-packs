@@ -44,8 +44,10 @@ One bounded change is chosen for you to implement: a work item the owner or the 
 If one is missing, stop before step 1: say which, what it blocks, and the smallest access that unblocks it. Without push access, a local branch and a patch for the owner are acceptable only if the owner agrees; never push through another account.
 
 ## Configuration
+Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults.
+
 - `delivery.code_host`: the CLI and the words. github: `gh`, pull request; gitlab: `glab`, merge request; any other host: its own CLI or web UI, saying what was done by hand. Detect from `git remote get-url origin`. "The request" below is either.
-- `delivery.default_branch`: the base. Detect with `git symbolic-ref --short refs/remotes/origin/HEAD`, and say what you found.
+- `delivery.default_branch`: the base. Detect with `git symbolic-ref --short refs/remotes/origin/HEAD | cut -d/ -f2-`, and say what you found.
 - `delivery.repo_layout`, `delivery.repos`: `monorepo`: limit the change, the tests and the CI filter to the affected packages. `multi-repo`: one request per repository of `delivery.repos` that the change touches, each linking the others.
 - `delivery.issue_tracker`: where an unrelated finding is recorded. `file`: appended to `delivery.issue_file`. `none`: your report.
 - `delivery.merge_policy`: `owner`: the owner merges. `reviewer`: the reviewer merges after approval. `auto-when-green`: keep the draft flag until the review is done, since automation merges on green. You never merge yourself.

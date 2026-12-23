@@ -26,6 +26,8 @@ The user needs equipment for a sport chosen or priced, asks from a shop whether 
 If one is missing, stop before step 1 and say which, what it blocks, and the smallest access that would unblock it. Without web access, give the list without prices and say so: never quote a price you did not see. Try to open an image before saying you cannot see it.
 
 ## Configuration
+Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults.
+
 `training.record`: the gear inventory (item; owned, to buy or bought; care rule) is kept beside the training log: in memory, in the file, or in the reply for the user to carry when the record is a read-only export. Set it with `hermes config set skills.config.training.record <value>`.
 
 ## Steps

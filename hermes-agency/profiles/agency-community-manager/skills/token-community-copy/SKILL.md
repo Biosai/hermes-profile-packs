@@ -31,6 +31,8 @@ Use when drafting a scheduled post, a release or deployment announcement, an aud
 If one is missing, stop before step 1 and say which, what it blocks, and the smallest access that would unblock it. Without a recent measurement table, draft without numbers rather than with old ones.
 
 ## Configuration
+Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults.
+
 - `project.brief`: the voice and the allowed claims come from the project brief. Unset: ask the owner for them before drafting.
 - `onchain.record`: where the deployed addresses and the transactions used as proof are read. Unset: ask.
 - `publishing.approval` and `owner.channel`: how and where the owner approves the exact text when `approval-gated-publishing` is not installed.

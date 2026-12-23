@@ -5,7 +5,7 @@ step. "The request" is the pull or merge request; `<default>` is the default bra
 
 ## Settings: what `detect` does
 - `delivery.code_host`: read it from `git remote get-url origin`.
-- `delivery.default_branch`: `git symbolic-ref --short refs/remotes/origin/HEAD`. Never assume a
+- `delivery.default_branch`: `git symbolic-ref --short refs/remotes/origin/HEAD | cut -d/ -f2-`. Never assume a
   name.
 - `delivery.repo_layout`: several package manifests or a workspace file at the root suggest a
   monorepo; several entries in `delivery.repos` mean multi-repo.

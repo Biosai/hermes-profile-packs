@@ -25,9 +25,11 @@ Use when a pull or merge request is about to be presented as finished, or someon
 If one is missing, stop before step 1: say which, what it blocks, and the smallest access that unblocks it (read-only first). Never estimate data you could not read, and never report "nothing found" when the lookup failed.
 
 ## Configuration
+Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults.
+
 - `delivery.code_host`: how CI is read for one exact commit; commands and blind spots per host, and the report format, in [references/reading-ci.md](references/reading-ci.md). Detect from `git remote get-url origin`.
 - `delivery.repo_layout`: `monorepo`: required checks and the impacted tests cover every affected package and its dependents. `multi-repo`: an item with several requests is ready only when all are.
-- `delivery.default_branch`: `<default>`; detect with `git symbolic-ref --short refs/remotes/origin/HEAD`.
+- `delivery.default_branch`: `<default>`; detect with `git symbolic-ref --short refs/remotes/origin/HEAD | cut -d/ -f2-`.
 - `delivery.merge_policy`: who receives READY. `owner`: the owner, asked for an explicit go. `reviewer`: the approving reviewer, who merges. `auto-when-green`: auto-merge is turned on only after every line holds.
 
 ## Procedure

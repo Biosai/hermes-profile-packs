@@ -29,6 +29,8 @@ Use when you start, report on or close work in a repository whose merge and appl
 If one is missing, stop before step 1: say which, what it blocks, and the smallest access that unblocks it (read-only first). Never estimate data you could not read, and never report "nothing found" when the lookup failed.
 
 ## Configuration
+Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults.
+
 - `delivery.code_host`: the CLI and the words ("the request" is the pull or merge request). github: `gh`; gitlab: `glab`; any other host: its own CLI or web UI, saying what was done by hand.
 - `delivery.default_branch`: the base of every comparison; never assume its name.
 - `delivery.repo_layout`: `monorepo`: scope changes, tests and evidence to the affected packages. `multi-repo`: pin one commit per repository.

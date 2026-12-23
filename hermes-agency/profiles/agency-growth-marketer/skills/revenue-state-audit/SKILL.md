@@ -38,6 +38,8 @@ No reader is bundled. Hermes can prompt for `GOOGLE_APPLICATION_CREDENTIALS` (`g
 If one is missing, stop before step 1 and say which, what it blocks, and the smallest read-only access that unblocks it. Never estimate what you could not read, and never report "no revenue" when the lookup failed.
 
 ## Configuration
+Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults.
+
 - `growth.analytics_source` and `growth.payments_source` name where the numbers come from. `other`: ask which tool, and how it is read.
 - `none` for analytics leaves arrival, channels, paid share and where visitors stop unknown. `none` for payments leaves revenue and who paid unknown. Label that half "not measured" and say what cannot be concluded. With both `none`, stop and say which setting and access would allow an audit.
 - Set values with `hermes config set skills.config.<key> <value>`.

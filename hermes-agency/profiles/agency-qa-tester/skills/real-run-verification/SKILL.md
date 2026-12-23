@@ -26,6 +26,8 @@ Use when a done claim must be verified, or a test campaign others will rely on m
 If one is missing, stop before step 1: say which, what it blocks, and the smallest access that unblocks it (read-only first). Never estimate data you could not read, and never report "nothing found" when the lookup failed. A live-mode run needs the sandbox credentials of the real dependencies: without them it is "not run", never green.
 
 ## Configuration
+Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults.
+
 - `delivery.code_host`: how you read the request's head and CI. github: `gh pr view <n> --json headRefOid`; gitlab: `glab mr view <n>`; any other host: its CLI or web UI.
 - `delivery.repo_layout`: `monorepo`: run the affected packages' suites and their dependents, naming them. `multi-repo`: pin one commit per repository.
 - `delivery.default_branch`: the clean ref for comparison runs.

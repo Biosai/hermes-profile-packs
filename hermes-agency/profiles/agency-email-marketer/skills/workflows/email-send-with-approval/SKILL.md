@@ -66,7 +66,7 @@ If a required prerequisite is missing, stop before step 1. Say which one, what i
 - `publishing.approval`: How the owner's approval of an outward action is captured.
 - `owner.channel`: Where questions and owner actions reach the owner.
 
-Current values appear in the `[Skill config]` block when this skill loads; an unset key shows its declared default. Persist a value with `hermes config set skills.config.<key> <value>` (per profile: `hermes -p <profile> config set …`); `hermes config migrate` prompts for keys still unset.
+Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults. Persist a value with `hermes config set skills.config.<key> <value>` (per profile: `hermes -p <profile> config set …`); `hermes config migrate` prompts for keys still unset.
 
 ## Run it
 ### On a Hermes Kanban board (`delivery.board: hermes-kanban`)

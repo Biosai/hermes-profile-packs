@@ -37,6 +37,8 @@ The bundled scripts read the public site only and work with any source. No reade
 If one is missing, stop before step 1 and say which, what it blocks, and the smallest read-only access that unblocks it. Without analytics, steps 3, 4 and 6 still make sense alone. Never model around a source you could not read.
 
 ## Configuration
+Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults.
+
 - `growth.analytics_source` and `growth.payments_source`: `none` means that half is "not measured". Without analytics, no segment can be named as the place of the loss; without payments, nothing is known past the checkout page. `other`: ask how it is read, and say what was used.
 - `delivery.issue_tracker`: where step 8 files findings, only when the owner agrees. `none`: they stay in the report.
 - Set values with `hermes config set skills.config.<key> <value>`.

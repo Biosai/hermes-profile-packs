@@ -27,6 +27,8 @@ Use when the owner sends an EVM address and asks what it holds, where it is acti
 If one is missing, stop before step 1 and say which, what it blocks, and the smallest access that would unblock it. Measure what you can and mark each chain or source that failed as "not read". Never report "empty" for a chain you could not read.
 
 ## Configuration
+Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults.
+
 - `wallets.registry`: looked up first, so a known wallet keeps its label and owner; a new wallet is proposed as a row there, as `wallet-registry` says. Unset: report the wallet unlabelled and ask where the register lives.
 - `books.location`: where a booking would go once the owner agrees; the booking follows `double-entry-books`.
 - Set values with `hermes config set skills.config.<key> <value>`.

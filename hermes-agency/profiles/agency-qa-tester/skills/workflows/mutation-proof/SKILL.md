@@ -24,8 +24,10 @@ A regression test, assertion or guard was just added and is about to be called v
 If one is missing, stop before step 1: say which, what it blocks, and the smallest access that unblocks it. Never report a test as biting when you could not run it: the answer is "not checked".
 
 ## Configuration
+Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults.
+
 - `delivery.repo_layout`: `monorepo`: run the suites of the affected packages and their dependents. `detect`: from workspace files; say what you found.
-- `delivery.default_branch`: the clean reference when a mutation result needs comparing; detect with `git symbolic-ref --short refs/remotes/origin/HEAD`.
+- `delivery.default_branch`: the clean reference when comparing a mutation result; detect with `git symbolic-ref --short refs/remotes/origin/HEAD | cut -d/ -f2-`.
 
 The method holds for any language and framework.
 

@@ -21,6 +21,8 @@ Use when the user is training for a dated endurance event (a running race, an op
 If the record is set but cannot be read, say so, and what it blocks, before planning. Never invent past sessions to fill the gap. Without web search, say which dates and places are unconfirmed.
 
 ## Configuration
+Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults.
+
 `training.record` says where the log lives: `memory` (the host's memory, when the user wants continuity), a file path (read before advising, updated only when the user agreed) or an app export (read-only: new sessions stay in the reply for the user to carry). [The training record](references/training-record.md) says what is logged and how a shared file is edited. Set it with `hermes config set skills.config.training.record <value>`.
 
 ## Procedure

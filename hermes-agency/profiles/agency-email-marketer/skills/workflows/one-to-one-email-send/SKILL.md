@@ -29,6 +29,8 @@ The owner asks for, or has approved, personal emails to a small known list, or t
 If one is missing, stop before step 1 and say which, what it blocks, and the smallest access that unblocks it (read-only first). With `publishing.mailbox` set to `none`, do steps 1 to 5 and hand the owner each message ready to paste, apart from any commentary. Never claim a send.
 
 ## Configuration
+Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults.
+
 - `publishing.mailbox`: the integration that sends in the owner's name, used as [the mailboxes](references/mailboxes.md) reference says. `other`: ask which tool, and say what was used. `none`: the owner sends.
 - `publishing.approval` and `owner.channel`: how and where the approval of the exact text is captured, as `approval-gated-publishing` says.
 - `project.brief`: where the consent basis and the read-out rule are recorded.

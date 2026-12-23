@@ -41,6 +41,8 @@ The owner asks what is left to do, asks for a build plan or high-level items, or
 If one is missing, stop before step 1 and say which, what it blocks, and the smallest access that would unblock it (read-only first). Without a plan of record, ask the owner for it: a gap list derived from your own idea of the product is a guess.
 
 ## Configuration
+Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults.
+
 - `project.brief`: where the plan of record starts. Empty: ask the owner where it lives.
 - `delivery.issue_tracker` and `delivery.issue_file`: where items go. `none`: the ordered list goes in the report. Parents and children use the tracker's own mechanism (sub-issues, epics, child items), detected from what existing items use.
 - `delivery.code_host` and `delivery.repos`: where the gaps are checked. `detect`: from `git remote get-url origin`.

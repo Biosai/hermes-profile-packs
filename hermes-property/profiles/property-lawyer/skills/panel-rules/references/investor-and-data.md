@@ -41,8 +41,8 @@ The pack is written in English. Reply in the language the investor writes in
 ## Settings and prerequisites
 
 Nothing assumes where the investor's data lives, which regions are in play, or
-that a reminder exists. Skills declare settings, shown in the `[Skill config]`
-block (unset keys show their default); set one with `hermes config set
+that a reminder exists. Skills declare settings; each skill's Configuration
+section says where to read the current values. Set one with `hermes config set
 skills.config.<key> <value>`. Say when you detected one.
 
 - `property.investor_file`, `property.question_register`: `memory` (default:

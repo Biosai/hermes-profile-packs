@@ -25,6 +25,8 @@ Use when a person or a company holds several crypto wallets or exchange accounts
 If one is missing, stop before step 1 and say which, what it blocks, and the smallest access that would unblock it. Never guess an owner or a purpose to fill a row.
 
 ## Configuration
+Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults.
+
 - `wallets.registry`: unset means ask where the register should live; propose the books' folder (`books.location`) or a private note beside them, never a public place. The row layout is in [the register format](references/register-format.md).
 - `books.location`: where the books are, so each row can name the ledger account it is booked in.
 - Set values with `hermes config set skills.config.<key> <value>`.
