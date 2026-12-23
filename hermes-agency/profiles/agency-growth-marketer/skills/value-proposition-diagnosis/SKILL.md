@@ -29,6 +29,8 @@ Use when the funnel works mechanically but people leave at the value page or pri
 If one is missing, stop before step 1 and say which, what it blocks, and the smallest read-only access that unblocks it. Without customer words there is only taste: deliver step 1 and the evidence plan of step 7. Never invent a quote.
 
 ## Configuration
+Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults.
+
 - `project.brief`: the project brief gives the declared customer and promise, and receives the result. Unset: take the promise from the live page, say so, and give the owner the text for a brief.
 - `growth.analytics_source` and `growth.payments_source`: read as `revenue-state-audit` says. `none`: steps 2 and 6 rely on behaviour observed directly (replies, price questions), labelled as such.
 - Set values with `hermes config set skills.config.<key> <value>`.

@@ -28,6 +28,8 @@ Use when a person or a company keeps, or wants to keep, double-entry books: book
 If one is missing, stop before step 1 and say which, what it blocks, and the smallest access that would unblock it (read-only first). Without the checker, say entries are unchecked. Never report a balance you could not compute.
 
 ## Configuration
+Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults.
+
 - `books.location`: unset means ask where the books are; never search for them.
 - `books.format` selects the syntax and the checker: [beancount](references/beancount.md), [hledger](references/hledger.md), [ledger](references/ledger.md) or [spreadsheet](references/spreadsheet.md). `detect` reads the file extensions there (`.beancount`; `.journal` or `.hledger`; `.ledger` or `.dat`; `.csv`, `.xlsx` or `.ods`), says what it found and suggests saving it.
 - Set values with `hermes config set skills.config.<key> <value>`.

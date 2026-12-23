@@ -36,6 +36,8 @@ Use when changing contract source, deployment or upgrade scripts, access control
 If one is missing, stop before step 1: say which, what it blocks, and the smallest access that unblocks it. Never mark a change reviewed or tested when that step could not run.
 
 ## Configuration
+Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults.
+
 - `delivery.code_host`, `delivery.default_branch`: the CLI (github: `gh`; gitlab: `glab`; any other host: its own), the words (pull or merge request, "the request" below) and the base. Detect from `git remote get-url origin` and `git symbolic-ref --short refs/remotes/origin/HEAD`.
 - `delivery.merge_policy`: who merges after the reviews. Whatever its value, you never merge a contract change.
 - `owner.action_tracker`: where each prepared mainnet action waits for the owner.

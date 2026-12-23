@@ -25,6 +25,8 @@ Use when a plan, feature, launch, hire or spend is proposed for the project, whe
 If one is missing, stop before step 1 and say which, what it blocks, and the smallest access that would unblock it. With no recorded constraint, ask the owner for it and have it recorded in the brief first, through the chief of staff profile's `venture-scope-setup` when that profile is installed. Never present a constraint you could not source as established.
 
 ## Configuration
+Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults.
+
 - `project.brief`: where the constraint and earlier decisions are read, and where a moved constraint is proposed. Unset: ask the owner where the brief is, and say that no constraint is on record.
 - `growth.analytics_source`: where a commercial constraint is measured. `none`: it rests on what can be observed directly (orders, replies, sign-up records), labelled as such.
 - Set values with `hermes config set skills.config.<key> <value>`.

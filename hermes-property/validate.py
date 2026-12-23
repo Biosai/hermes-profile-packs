@@ -13,6 +13,8 @@ except ImportError:  # pragma: no cover - depends on the environment
     yaml = None
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT.parent / "scripts"))
+from skill_settings import own_words  # noqa: E402
 MANIFEST = ROOT / "property.json"
 NAME_RE = re.compile(r"^property-[a-z0-9]+(?:-[a-z0-9]+)*$")
 SKILL_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -169,7 +171,7 @@ def check_template(label: str, text: str, body: str) -> list[str]:
     gate = paragraphs(section(body, "## Quality gate"))
     if len(gate) != 1 or gate[0].lstrip().startswith(("- ", "|")) or STEP_RE.match(gate[0].lstrip()):
         errors.append(f"{label}: ## Quality gate must be one paragraph")
-    words = len(text.split())
+    words = own_words(text)
     if words > MAX_SKILL_WORDS:
         errors.append(f"{label}: SKILL.md has {words} words (max {MAX_SKILL_WORDS}); move detail to references/")
     return errors

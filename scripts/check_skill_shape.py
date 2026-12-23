@@ -10,7 +10,8 @@ here keep that shape:
 
 Two portability sections (docs/PORTABLE_SKILLS.md) come before the procedure, only when
 they apply: `## Prerequisites` when the skill declares credentials or commands it needs,
-`## Configuration` when it reads settings. `## Decision rules` may be left out of a skill.
+`## Configuration` when it reads settings, opening with the standard sentence from
+skill_settings.py (not counted as words of the skill). `## Decision rules` may be left out of a skill.
 
 A hand-written workflow is a SKILL.md under skills/workflows/ without
 references/workflow.yaml (those are rendered by sync_workflows.py and skipped here).
@@ -29,6 +30,8 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from skill_settings import LOOKUP, own_words, says_where_values_are  # noqa: E402
 GENERATED = {"capabilities", "software-development", "research", "productivity", "creative",
              "autonomous-ai-agents", "web", "academy-continuing-education"}
 MAX_DESCRIPTION = 60          # Hermes clips longer descriptions in the skill index
@@ -106,6 +109,8 @@ def check(path: Path, root: Path, registry: set[str]) -> list[str]:
         errors.append(f"{rel}: declares credentials or commands but has no '## Prerequisites' section")
     if keys and "## Configuration" not in headings:
         errors.append(f"{rel}: reads settings but has no '## Configuration' section")
+    elif keys and not says_where_values_are(body.split("\n## Configuration\n", 1)[1]):
+        errors.append(f"{rel}: '## Configuration' must open with the sentence that says where current values are: {LOOKUP}")
     for heading in headings:
         if heading not in SECTIONS[kind]:
             errors.append(f"{rel}: section {heading!r} is not part of the {kind} shape (fold it in, or move it to references/)")
@@ -115,7 +120,7 @@ def check(path: Path, root: Path, registry: set[str]) -> list[str]:
         errors.append(f"{rel}: sections are out of order (expected {', '.join(expected)})")
     if kind == "skill" and not re.search(r"^Use when ", body, re.M):
         errors.append(f"{rel}: no line starting 'Use when' under the title")
-    words = len(body.split())
+    words = own_words(body)
     if words > MAX_WORDS[kind]:
         errors.append(f"{rel}: {words} words (max {MAX_WORDS[kind]}); move detail to references/")
     for link in re.findall(r"\]\((references/[^)#]+)", body):

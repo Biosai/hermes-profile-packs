@@ -24,6 +24,8 @@ Use when you pick up a work item, before a branch exists, and again when a quest
 If one is missing, stop before step 1: say which, what it blocks, and the smallest access that unblocks it (read-only first). Never estimate data you could not read, and never report "nothing found" when the lookup failed.
 
 ## Configuration
+Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults.
+
 - `delivery.issue_tracker`: where the item lives and where answers are recorded. `file`: its entry in `delivery.issue_file`. `none`: the request in the conversation; answers go in your report, then in the pull or merge request description. `detect`: the link you were given tells you; say what you used.
 - `delivery.default_branch`: the ref you read code at; detect with `git symbolic-ref --short refs/remotes/origin/HEAD`.
 - `owner.channel`: where questions go when the work item names nobody who decides them.

@@ -35,6 +35,8 @@ The bundled script works for `github` only. On any other host, run the sweep by 
 If one is missing, stop before step 1: say which, what it blocks, and the smallest access that unblocks it (read-only first). Zero open requests from a run whose controls failed is a failure, never "nothing to review".
 
 ## Configuration
+Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults.
+
 - `delivery.code_host`: `github`: `python3 scripts/audit_open_prs.py <owner> [<owner> ...]` writes `prs_open.json` in the working directory. It reads the token from `GITHUB_TOKEN`, then `GH_TOKEN`, then `gh auth token`; `--token-env NAME` reads another variable instead. Any other value: by hand, as above. Detect from `git remote get-url origin`.
 - `delivery.repos`: the repositories swept. An organization or group URL stands for all its non-archived repositories; repositories owned by a personal account are listed separately. Empty: the current repository only. A repository the owner excluded is named once as excluded, never itemized.
 - `delivery.merge_policy`: whom the recommendations address.

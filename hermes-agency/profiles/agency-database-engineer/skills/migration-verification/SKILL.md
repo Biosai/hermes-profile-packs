@@ -26,6 +26,8 @@ Use when a written database migration must be proven, before review or merge, to
 If one is missing, stop before step 1: say which, what it blocks, and the smallest access that unblocks it (read-only first). Never estimate data you could not read, and never report "nothing found" when the lookup failed. An unreadable environment is "not readable", never assumed current.
 
 ## Configuration
+Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults.
+
 - `delivery.code_host`: how you find open requests that touch migration paths. github: `gh pr list --json number,files`; gitlab: `glab mr list`, then `glab mr diff <id>`; any other host: its CLI or web UI, saying what was checked by hand.
 - `delivery.repo_layout`: `monorepo`: each service may own a migration directory and a version table; check the one the request touches and any that share its database. `multi-repo`: check every repository that migrates the same database.
 - `delivery.default_branch`: the tip is read at `origin/<default>`; detect with `git symbolic-ref --short refs/remotes/origin/HEAD`.

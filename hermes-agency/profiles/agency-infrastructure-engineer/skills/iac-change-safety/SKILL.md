@@ -26,6 +26,8 @@ Use when writing an infrastructure-as-code change: to prove from its plan that i
 If one is missing, stop before step 1: say which, what it blocks, and the smallest access that unblocks it (read-only first). Never estimate data you could not read, and never report "nothing found" when the lookup failed.
 
 ## Configuration
+Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults.
+
 - `delivery.iac_tool`: the plan command. terraform: `terraform plan`; opentofu: `tofu plan`; pulumi: `pulumi preview`; cloudformation: a change set; other: its dry run. `none`: there is no IaC; say so and stop. Detect from files (`*.tf`, `Pulumi.yaml`, templates) and say what you found.
 - `delivery.apply_policy`: `human`: a person applies after the merge, from your exact inputs. `pipeline-after-approval`: a pipeline applies after a recorded approval, which you never trigger or bypass.
 - `delivery.merge_policy`: who receives the ready request.

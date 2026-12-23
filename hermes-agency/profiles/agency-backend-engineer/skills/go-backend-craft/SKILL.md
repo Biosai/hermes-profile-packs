@@ -22,6 +22,8 @@ Use when writing or reviewing Go service code: errors, context, goroutines, shar
 If one is missing, stop before step 1: say which, what it blocks, and the smallest access that unblocks it (read-only first). Never estimate data you could not read, and never report "nothing found" when the lookup failed.
 
 ## Configuration
+Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults.
+
 - `delivery.repo_layout`: `monorepo`, or several modules (`go.work`, more than one `go.mod`): run build, vet, lint and tests per affected module and name each module in the evidence; `./...` from the root stops at module boundaries. `single`: run from the module root. `detect`: `find . -name go.mod -not -path '*/vendor/*'`; say what you found and suggest `hermes config set skills.config.delivery.repo_layout <value>`.
 
 ## Procedure

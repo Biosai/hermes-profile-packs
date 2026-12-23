@@ -28,6 +28,8 @@ Use when anything would be seen outside: a social post, a community announcement
 If one is missing, stop before step 1 and say which, what it blocks, and the smallest access that would unblock it. A missing write path is not a blocker: prepare the handoff of step 7 and say so. Never claim an item went out.
 
 ## Configuration
+Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults.
+
 - `publishing.approval`: `hermes-approval` submits each outward action through Hermes's approval prompt and proceeds only on approve. `explicit-message` asks where `owner.channel` says and proceeds only on a message approving that exact item.
 - `project.brief`: unset means ask the owner for audience, voice and allowed claims before drafting. Never borrow another brand's.
 - Set values with `hermes config set skills.config.<key> <value>`.

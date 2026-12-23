@@ -40,6 +40,8 @@ A step needs the owner's own hands (deploying, merging, a console, a payment, si
 If one is missing, stop before step 1 and say which, what it blocks, and the smallest access that would unblock it. Preparing the package still makes sense alone: deliver it where `owner.channel` says, labelled "not recorded in the tracker".
 
 ## Configuration
+Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults.
+
 - `owner.action_tracker`: `issue-tracker` opens an item in `delivery.issue_tracker` (`detect`: from `git remote get-url origin`, saying what was detected). `file` appends to `delivery.issue_file`. `conversation` keeps the action where `owner.channel` says and repeats it in each status until it is done.
 - `delivery.board`: where blocked work is marked. `hermes-kanban`: on the card, with the commands of [work blocked on the owner](references/blocked-work.md). `tracker`: with the tracker's own status. `none`: skip the board steps and say so.
 - Set values with `hermes config set skills.config.<key> <value>`.

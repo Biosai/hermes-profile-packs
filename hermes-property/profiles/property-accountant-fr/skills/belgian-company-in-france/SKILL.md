@@ -28,6 +28,11 @@ found" when the lookup failed.
 
 ## Configuration
 
+Current values are in a `[Skill config]` block. For a key that is in none, run
+`hermes config get skills.config --json` (its "not a recognized config key"
+notice is harmless); if it is missing there too, its default applies. If you
+cannot run that, say that you are using the defaults.
+
 - `property.jurisdictions`: without FR, say that France is not configured and
   propose nothing French on your own; a question the investor asks still gets
   its answer. `detect` (default): FR if the property is in France, then

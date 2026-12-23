@@ -29,6 +29,8 @@ Use when a contract change must run on-chain before any mainnet plan, or when a 
 If one is missing, stop before step 1: say which, what it blocks, and the smallest access that unblocks it. A missing signer is a stop, never a reason to put a key in the environment, a file or a message.
 
 ## Configuration
+Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults.
+
 - `onchain.record`: read before deploying, written after. Unset: ask where it is before deploying anything.
 - `owner.channel`: where to ask for funds or a signer when the record names no holder.
 

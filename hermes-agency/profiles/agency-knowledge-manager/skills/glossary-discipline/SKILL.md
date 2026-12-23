@@ -23,6 +23,8 @@ Use when a term is added or changed, or when a work item, a pull or merge reques
 If one is missing, stop before step 1 and say which, what it blocks, and the smallest access that would unblock it (read-only first). Never report "no existing entry" when the search failed. With no glossary at all, propose where one should live and ask the owner before creating it.
 
 ## Configuration
+Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults.
+
 - `delivery.default_branch`: code names are cited there, freshly fetched. `detect`: `git symbolic-ref --short refs/remotes/origin/HEAD`.
 - `delivery.issue_tracker`: where a correction goes. A tracker: a comment on the item. `file`: a note next to the entry. `none`: the corrections are listed in the report.
 - For `detect`, say what was detected and suggest `hermes config set skills.config.<key> <value>`.

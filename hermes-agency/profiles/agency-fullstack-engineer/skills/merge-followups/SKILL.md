@@ -27,6 +27,8 @@ Use when a pull or merge request you own has merged and the developer's part rem
 If one is missing, stop before step 1: say which, what it blocks, and the smallest access that unblocks it (read-only first). Never estimate data you could not read, and never report "nothing found" when the lookup failed.
 
 ## Configuration
+Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults.
+
 - `delivery.code_host`: how you confirm the merge. github: `gh pr view <n> --json state,mergeCommit`; gitlab: `glab mr view <n>`; any other host: its CLI or web UI, saying what was read by hand. Detect from `git remote get-url origin`.
 - `delivery.repo_layout`, `delivery.repos`: `multi-repo`: run this once every request of the item has merged, across the repositories in `delivery.repos`; the counterpart may belong to another repository. `monorepo`: the counterpart and the docs may live in another package.
 - `delivery.issue_tracker`: where the counterpart is recorded. `file`: appended to `delivery.issue_file`. `none`: its full text goes in your report.

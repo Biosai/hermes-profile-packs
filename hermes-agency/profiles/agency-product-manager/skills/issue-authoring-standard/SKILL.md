@@ -27,6 +27,8 @@ Use when writing or rewriting an engineering work item, so that a developer can 
 If one is missing, stop before step 1 and say which, what it blocks, and the smallest access that would unblock it (read-only first). Never replace data you could not read with an estimate, and never report "no duplicates" when the search failed.
 
 ## Configuration
+Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults.
+
 - `delivery.issue_tracker`: file the item in the tracker (github: `gh issue create`; gitlab: `glab issue create`; another: its own CLI, API or web UI). `file`: append a section with a stable id to `delivery.issue_file`. `none`: the full item goes in the report.
 - `delivery.code_host`: decides the permalink format.
 - `delivery.repo_layout`: `monorepo`: name the affected package in the title. `multi-repo`: file in the repository that owns the fix and link the others.

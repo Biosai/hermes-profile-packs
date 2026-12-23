@@ -27,6 +27,8 @@ Before you start or route a work item; when someone asks who is working on what;
 If one is missing, stop before step 1: say which, what it blocks, and the smallest access that unblocks it (read-only first). Never report "nothing found" when the lookup failed. With `delivery.board` set to `none` there is no board to sweep: say so and stop.
 
 ## Configuration
+Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults.
+
 - `delivery.board`: what is swept. `hermes-kanban`: the cards of the workflows you coordinate, where the card assigned to a profile is its claim. `tracker`: the work items, where the claim is the assignment or a dated comment. `none`: nothing.
 - `delivery.code_host`, `delivery.issue_tracker`: where you read the state of each linked request and work item (github: `gh`; gitlab: `glab`; any other host: its own CLI or web UI). Detect from the links on the cards.
 - `owner.channel`: where questions and the report go.

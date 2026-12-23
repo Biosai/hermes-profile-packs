@@ -28,6 +28,8 @@ Use when the owner asked for a periodic measurement of a token or protocol proje
 If one is missing, stop before step 1 and say which, what it blocks, and the smallest read-only access that would unblock it. Measure what you can and mark the rest "not measured". Never carry an old number forward as current, and never report "no activity" when a lookup failed.
 
 ## Configuration
+Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults.
+
 - `onchain.record`: where the networks, the token addresses and the excluded addresses are read, and where the measurement table is written. Unset: ask before measuring, so that the count does not include the wrong wallets.
 - `delivery.issue_tracker`: where risks seen while measuring are filed. `file`: appended to `delivery.issue_file`. `none`: they stay in the report. `detect`: the code host's tracker when it is enabled, saying so.
 - Set values with `hermes config set skills.config.<key> <value>`.

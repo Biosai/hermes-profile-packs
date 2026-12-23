@@ -11,6 +11,8 @@ except ImportError:  # pragma: no cover - depends on the environment
     yaml = None
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT.parent / "scripts"))
+from skill_settings import own_words  # noqa: E402
 CANONICAL_SHARED = ROOT.parent / "shared-skills"
 SHARED_SKILLS = ["panel-rules"]
 KNOWN_CONFIG = {
@@ -166,7 +168,7 @@ class PropertyPackTests(unittest.TestCase):
                 gate = section(body, "## Quality gate").strip()
                 self.assertNotIn("\n\n", gate)
                 self.assertFalse(gate.startswith(("- ", "1. ")))
-                self.assertLessEqual(len(text.split()), MAX_SKILL_WORDS)
+                self.assertLessEqual(own_words(text), MAX_SKILL_WORDS)  # the standard settings sentence is not counted
 
     def test_references_are_linked_from_the_procedure_of_their_skill(self):
         self.assertTrue(reference_files())

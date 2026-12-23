@@ -25,6 +25,8 @@ Use when a work item needs an architecture verdict before it is promoted to read
 If one is missing, stop before step 1: say which, what it blocks, and the smallest access that unblocks it (read-only first). Never estimate data you could not read, and never report "nothing found" when the lookup failed.
 
 ## Configuration
+Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults.
+
 - `delivery.issue_tracker`: where the item lives. `file`: its entry in `delivery.issue_file`. `none`: the request in the conversation.
 - `delivery.board`: where the review arrives and goes. `hermes-kanban`: the card assigned to you; comment once, then complete it. `tracker`: one comment on the item. `none`: the review is returned in the conversation.
 - `delivery.default_branch`: the ref evidence is read at; detect with `git symbolic-ref --short refs/remotes/origin/HEAD`.

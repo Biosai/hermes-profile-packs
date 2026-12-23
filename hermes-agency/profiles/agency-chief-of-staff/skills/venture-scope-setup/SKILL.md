@@ -24,6 +24,8 @@ Use when work starts on a product, venture or client project whose scope is not 
 If one is missing, stop before step 1 and say which, what it blocks, and the smallest access that would unblock it. Without the owner there is no scope: never fill it from another project or from the product category.
 
 ## Configuration
+Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults.
+
 - `project.brief`: read in step 1 and written in step 5. Unset: propose where a brief could live, and give the owner the line `hermes config set skills.config.project.brief <path or URL>` to run once it exists.
 - `owner.channel`: where the questions and the draft go.
 

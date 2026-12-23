@@ -24,6 +24,8 @@ Use when a statement about what the code contains, or does not contain, will be 
 If one is missing, stop before step 1: say which, what it blocks, and the smallest access that unblocks it (read-only first). Never estimate data you could not read, and never report "nothing found" when the lookup failed. Without a second source, every absence is labeled single-source.
 
 ## Configuration
+Current values are in a `[Skill config]` block. For a key that is in none, run `hermes config get skills.config --json` (its "not a recognized config key" notice is harmless); if it is missing there too, its default applies. If you cannot run that, say that you are using the defaults.
+
 - `delivery.default_branch`: `<default>` below. Detect with `git symbolic-ref --short refs/remotes/origin/HEAD`; never assume a name.
 - `delivery.code_host`: the permalink format and the code search. github: `/blob/<sha>/<path>#L10`, `gh search code`; gitlab: `/-/blob/<sha>/<path>#L10`, its search API through `glab api`; any other host: its own permalink form and web search. Detect from `git remote get-url origin`.
 - `delivery.repo_layout`, `delivery.repos`: `multi-repo`: fetch and pin each repository in `delivery.repos` and cite `repo:path:line @ <sha>`; an absence holds only across all of them. `monorepo`: scope searches to the relevant packages, then widen once before claiming an absence.
